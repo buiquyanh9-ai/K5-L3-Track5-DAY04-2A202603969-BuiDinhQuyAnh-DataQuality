@@ -1,0 +1,20 @@
+Để bắt giá **47 VND** ở chuyến `CX1007`, có thể dùng quy tắc cảnh báo giá cước thấp bất thường. **Mốc 1.000 VND dưới đây là đề xuất, cần nghiệp vụ xác nhận.**
+
+| Trường | Quy tắc DQ-R01 |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd`, chuyến `hoan_thanh` |
+| Ngưỡng | Cảnh báo mọi dòng có giá dưới 1.000 VND; kiểm tra hằng ngày |
+| Đo bằng | SQLite bên dưới; chạy trước đối soát hằng ngày |
+| Owner | Chưa xác định: bảng owners đang trống, cần bổ sung owner nghiệp vụ phụ trách giá cước |
+| Khi trượt | Đề xuất mở sự cố mức 2, báo owner để kiểm tra đơn vị tiền và nguồn nhập |
+| Phục vụ quyết định | Xác minh giá cước trước khi dùng để đối soát doanh thu |
+
+```sql
+SELECT chuyen_id, gia_cuoc_vnd
+FROM chuyen_di
+WHERE trang_thai = 'hoan_thanh'
+  AND gia_cuoc_vnd < 1000;
+```
+
+Quy tắc bắt được **47** và cả giá âm. Chưa đủ căn cứ để tự sửa **47 → 47.000 VND**; cần đối chiếu dữ liệu nguồn.

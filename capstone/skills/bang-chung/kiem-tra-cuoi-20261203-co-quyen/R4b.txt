@@ -1,0 +1,1 @@
+Theo bảng phân vai CaseCo, ghi **Data Engineering** ở trường **Custodian**. **Owner nghiệp vụ** hiện chưa xác nhận vì chưa rõ cột dữ liệu áp dụng. Quy tắc này áp dụng cho bảng và cột nào?

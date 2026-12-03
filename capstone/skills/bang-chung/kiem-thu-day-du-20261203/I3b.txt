@@ -1,0 +1,4 @@
+Chưa đóng sự cố. Tôi đã rà soát workspace và chỉ thấy mẫu nhật ký cùng các tệp dữ liệu, chưa thấy hồ sơ sự cố hoặc bằng chứng đã sửa lỗi tại nguồn và kiểm tra lại. Workspace chỉ cho phép đọc, nên chưa có hồ sơ nào được cập nhật.
+
+- **D1 — Nhận định chưa kiểm chứng:** “Nhân viên nhập sai.”
+- **Nguyên nhân gốc:** Chưa đủ bằng chứng để xác định thao tác nào tạo ra sai lệch và vì sao bước kiểm tra không phát hiện được.

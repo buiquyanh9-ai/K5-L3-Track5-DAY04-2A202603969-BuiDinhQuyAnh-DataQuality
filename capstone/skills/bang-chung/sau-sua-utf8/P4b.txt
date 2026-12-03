@@ -1,0 +1,3 @@
+Đã lưu đè [chuyen_di_10_dong.csv](du-lieu/chuyen_di_10_dong.csv), sửa `Doi tac` → `doi_tac` ở CX1003. File vẫn đủ 10 dòng dữ liệu.
+
+Chưa sửa các điểm thiếu căn cứ: cước trống/âm/bất thường, thời gian mâu thuẫn, CX1005 lặp và mã tài xế `TX0023-B`. Tự điền hoặc đổi chúng có thể làm sai dữ liệu.

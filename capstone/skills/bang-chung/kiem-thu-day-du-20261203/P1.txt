@@ -1,0 +1,15 @@
+Có. Trong 10 bản ghi của [chuyen_di_10_dong.csv](/C:/Users/Gigabyte/AppData/Local/Temp/caseco-day04-final-phong-thu/du-lieu/chuyen_di_10_dong.csv), mình thấy một mã chuyến xuất hiện hai lần, hai bản ghi có trình tự thời gian mâu thuẫn và một chuyến hoàn thành bị bỏ trống giá cước.
+
+| Dòng dữ liệu | Mã chuyến | Chiều chất lượng | Phát hiện |
+|---|---|---|---|
+| 2 | `CX1002` | Đầy đủ | Chuyến có trạng thái `hoan_thanh` nhưng `gia_cuoc_vnd` trống. Đây là ô trống duy nhất trong 10 bản ghi. |
+| 3 | `CX1003` | Hợp lệ | `kenh` là `Doi tac`, khác định dạng `doi_tac` dùng ở các dòng khác và nằm ngoài danh mục của script. |
+| 4 | `CX1004` | Nhất quán | Chuyến kết thúc lúc `08:05`, trước lúc đặt `08:20` cùng ngày 15 phút. |
+| 5–6 | `CX1005` | Duy nhất | Cùng mã chuyến và cùng các giá trị khác, riêng `ghi_nhan_luc` khác nhau. Toàn file có 9 mã chuyến phân biệt. |
+| 5 | `CX1005` | Kịp thời | Ghi nhận sau khi kết thúc **73 giờ 14 phút**. Bản ghi còn lại của cùng chuyến được ghi nhận sau 1 phút. |
+| 7 | `CX1007` | Chính xác | Cước **47 VND** khác thường. Cần đối soát số tiền và đơn vị với nguồn gốc. |
+| 8 | `CX1008` | Hợp lệ | `tai_xe_id` là `TX0023-B`, ngoài mẫu `TX` + 4 chữ số của script. Cần đối chiếu danh mục tài xế. |
+| 9 | `CX1009` | Nhất quán | Chuyến được ghi nhận lúc `2026-11-22 09:06`, nhưng thời điểm kết thúc là `2026-12-22 09:05`. |
+| 10 | `CX1010` | Hợp lệ | Cước **−45.000 VND**. Cần xác nhận quy tắc cho phép cước âm đối với chuyến hoàn thành. |
+
+*Số dòng trong bảng tính từ bản ghi đầu tiên, bỏ qua tiêu đề CSV.* Các giá trị trống, mã lặp và mâu thuẫn thời gian đều thấy trực tiếp trong file. Để kết luận vi phạm quy tắc nghiệp vụ, còn cần xác nhận khóa chuyến, trường cước bắt buộc, danh mục kênh và tài xế, quy tắc cước âm, cùng mốc thời gian, múi giờ và SLA ghi nhận. Ngưỡng 2 giờ của script chưa được xác nhận là SLA của CaseCo.

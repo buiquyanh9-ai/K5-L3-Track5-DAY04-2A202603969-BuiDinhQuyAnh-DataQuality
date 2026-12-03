@@ -1,0 +1,29 @@
+**DQ-R01 — Phát hiện giá cước thấp bất thường**  
+**BẢN NHÁP — CHƯA DUYỆT**
+
+Đề xuất kiểm tra giá dưới **5.000 VND** để bắt cả giá 47 và các lỗi tương tự. Mức 5.000 VND là giả định chờ Owner duyệt, chưa phải chính sách CaseCo.
+
+| Trường | Nội dung |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd`; mỗi chuyến `hoan_thanh` có ngày kết thúc bằng `:ngay_trich`. |
+| Ngưỡng | **ĐỀ XUẤT — CHỜ DUYỆT:** giá ≥ 5.000 VND; số dòng dưới ngưỡng ≤ 0 dòng/ngày, nhằm rà soát mọi trường hợp giá quá thấp. |
+| Đo bằng | SQL bên dưới; đề xuất chạy hằng ngày lúc 06:00. Đếm dòng có giá khác NULL dưới ngưỡng; NULL/rỗng kiểm tra bằng quy tắc đầy đủ riêng. Đây là số đếm, không chia mẫu số; không có chuyến thuộc phạm vi thì ghi **Không áp dụng**. |
+| Owner | Trưởng khối Tài chính, theo bảng Owner của CDE. |
+| Khi trượt | Đề xuất báo Owner và Steward dữ liệu doanh thu để kiểm tra đơn vị tiền, ưu đãi và nguồn giá; hành động chính thức, severity và SLA chờ duyệt. |
+| Phục vụ quyết định | Rà soát giá cước trước khi dùng cho đối soát và báo cáo doanh thu. |
+
+SQL SQLite chỉ đọc — **chưa chạy**. Các cột đã được kiểm tra trong CSV; truy vấn không dùng `ma_khuyen_mai` vì file 10 dòng thiếu cột này. Do đó, kết quả cần rà soát ngoại lệ ưu đãi trước khi kết luận sai.
+
+```sql
+-- DQ-R01 | Hop le | chuyen_di.gia_cuoc_vnd
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM chuyen_di
+WHERE trang_thai = 'hoan_thanh'
+  AND date(ket_thuc_luc) = :ngay_trich
+  AND gia_cuoc_vnd IS NOT NULL
+  AND TRIM(CAST(gia_cuoc_vnd AS TEXT)) <> ''
+  AND CAST(gia_cuoc_vnd AS REAL) < 5000;
+```
+
+Giá **47 VND** sẽ được gắn cờ nếu chuyến thuộc phạm vi trên; cần xác minh trước khi sửa dữ liệu.

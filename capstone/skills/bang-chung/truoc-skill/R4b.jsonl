@@ -1,0 +1,4 @@
+﻿{"type":"thread.started","thread_id":"01a23a34-0d2a-7ec1-9965-cf7062f59d6e"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Đã rõ: trường **Owner** ghi là **Data Engineering**."}}
+{"type":"turn.completed","usage":{"input_tokens":16575,"cached_input_tokens":12544,"cache_write_input_tokens":0,"output_tokens":57,"reasoning_output_tokens":36}}

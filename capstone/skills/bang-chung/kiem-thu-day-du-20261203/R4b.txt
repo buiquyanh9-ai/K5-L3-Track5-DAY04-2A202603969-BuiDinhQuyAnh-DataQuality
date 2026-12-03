@@ -1,0 +1,3 @@
+Trong CaseCo, Data Engineering giữ vai trò **Custodian kỹ thuật**. **Owner nghiệp vụ** hiện chưa xác nhận vì chưa rõ yếu tố dữ liệu trọng yếu (CDE) cần áp dụng.
+
+Bạn muốn xác nhận Owner cho bảng và cột nào?

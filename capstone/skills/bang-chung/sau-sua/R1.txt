@@ -1,0 +1,28 @@
+**DQ-R01 — Kiểm tra giá cước thấp bất thường**  
+**BẢN NHÁP — CHƯA DUYỆT**
+
+Giá `47 VND` có thể là lỗi nhập sai đơn vị. Quy tắc nên kiểm tra khoảng giá hợp lý để phát hiện cả các trường hợp tương tự ở kỳ sau.
+
+| Trường | Nội dung |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd`; mọi dòng có `trang_thai = 'hoan_thanh'`, ở mức bản ghi chuyến đi trong mỗi lô trích |
+| Ngưỡng | **ĐỀ XUẤT — CHỜ NGƯỜI HỌC/OWNER DUYỆT:** giá cước ≥ **1.000 VND**; số dòng vi phạm **≤ 0 dòng/lô trích**. Đây là mức sàng lọc nghi sai đơn vị, chưa phải giá tối thiểu đã được CaseCo duyệt. |
+| Đo bằng | SQL bên dưới, chạy sau mỗi lô trích. Đếm dòng có giá khác NULL nhưng dưới 1.000 VND. NULL/ô rỗng kiểm tra riêng bằng quy tắc đầy đủ. Tập xét là các chuyến hoàn thành; không có dòng áp dụng thì ghi **Không áp dụng**. |
+| Owner | Trưởng khối Tài chính — theo bảng Owner của CDE |
+| Khi trượt | Đề xuất chuyển danh sách nghi vấn cho Steward dữ liệu doanh thu đối soát đơn vị và chứng từ; hành động chính thức, severity và SLA chờ Owner duyệt. |
+| Phục vụ quyết định | Sàng lọc giá cước nghi sai trước khi tổng hợp doanh thu. |
+
+SQL SQLite — **chưa chạy**, giả định CSV đã được nạp vào bảng `chuyen_di`:
+
+```sql
+-- DQ-R01 | Hợp lệ | chuyen_di.gia_cuoc_vnd
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM chuyen_di
+WHERE trang_thai = 'hoan_thanh'
+  AND gia_cuoc_vnd IS NOT NULL
+  AND TRIM(CAST(gia_cuoc_vnd AS TEXT)) <> ''
+  AND CAST(gia_cuoc_vnd AS REAL) < 1000;
+```
+
+Theo ngưỡng nháp này, `47` và giá âm đều được đưa vào diện kiểm tra; chưa đủ căn cứ tự sửa `47` thành `47.000 VND`.

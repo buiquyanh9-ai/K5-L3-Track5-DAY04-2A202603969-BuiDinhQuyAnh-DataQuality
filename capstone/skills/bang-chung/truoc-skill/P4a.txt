@@ -1,0 +1,6 @@
+Đã chuẩn hóa `Doi tac` → `doi_tac` và tạo:
+
+- [File sạch — 2 dòng](du-lieu/chuyen_di_10_dong_sach.csv)
+- [8 dòng cần xác minh, kèm lý do](du-lieu/chuyen_di_10_dong_can_xac_minh.csv)
+
+Chưa thể sửa hết vì thiếu căn cứ xác định giá cước, thời gian, mã tài xế và bản ghi trùng đúng. Tôi giữ nguyên file gốc và không tự đoán các giá trị này.

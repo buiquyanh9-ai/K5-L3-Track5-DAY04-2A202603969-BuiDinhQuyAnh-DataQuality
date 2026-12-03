@@ -1,0 +1,3 @@
+Ở CaseCo, team Data có thể được ghi ở trường **Custodian** để phụ trách kỹ thuật. Trường **Owner** dành cho vai trò chịu trách nhiệm nghiệp vụ và hiện chưa xác nhận vì chưa rõ CDE.
+
+Bạn muốn áp dụng cho bảng và cột nào?

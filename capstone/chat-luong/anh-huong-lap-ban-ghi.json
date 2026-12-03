@@ -1,0 +1,10 @@
+{
+  "executed_at_utc": "2026-12-03T11:59:44.395754+00:00",
+  "scope": "Read-only sensitivity analysis, not a corrected business revenue figure; retains existing unit assumptions.",
+  "query_actual": "SELECT COALESCE(SUM(doanh_thu_vnd),0) FROM doanh_thu_theo_kenh",
+  "query_comparison": "WITH c AS (SELECT DISTINCT * FROM stg_chuyen_di) SELECT COALESCE(SUM(t.so_tien),0) FROM c LEFT JOIN stg_thanh_toan AS t ON t.chuyen_id=c.chuyen_id",
+  "actual_pipeline_total": 28920512,
+  "exact_duplicate_comparison_total": 28667512,
+  "difference_from_exact_staging_duplicates": 253000,
+  "source_changed": false
+}

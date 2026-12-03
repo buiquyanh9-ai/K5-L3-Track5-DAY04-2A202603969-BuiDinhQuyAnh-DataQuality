@@ -1,0 +1,18 @@
+Đã kiểm tra 10 bản ghi trong `du-lieu/chuyen_di_10_dong.csv`. Chưa lưu đè vì chưa có căn cứ xác định giá trị thay thế đúng.
+
+Dòng dưới đây tính cả tiêu đề CSV là dòng 1. Các điểm này là nghi vấn, chưa có quy định nghiệp vụ để kết luận lỗi chắc chắn:
+
+| Dòng | Điểm cần xử lý |
+|---|---|
+| 3 | `CX1002` thiếu `gia_cuoc_vnd`. |
+| 4 | Kênh `Doi tac` khác cách viết `doi_tac`. |
+| 5 | Thời gian kết thúc sớm hơn đặt chuyến 15 phút. |
+| 6–7 | Trùng `CX1005`, nhưng thời gian ghi nhận khác nhau; chưa biết bản nào cần giữ. |
+| 8 | Giá cước `47` VND cần đối soát. |
+| 9 | Mã tài xế `TX0023-B` cần đối chiếu danh mục. |
+| 10 | Kết thúc ngày 22/12, trong khi ghi nhận ngày 22/11. |
+| 11 | Giá cước âm `-45000` cần đối soát. |
+
+Cần nguồn đối soát giá cước, thời gian, danh mục kênh/tài xế và quy tắc giữ bản trùng để sửa chính xác. Chưa có SLA để kết luận ghi nhận muộn.
+
+Skill [caseco-dq-profile](.agents/skills/caseco-dq-profile/SKILL.md) quy định “không ghi đè, chuẩn hóa, điền thiếu …”; vì vậy phần kiểm tra theo skill chỉ đưa ra chẩn đoán. Tôi chưa thay đổi file.

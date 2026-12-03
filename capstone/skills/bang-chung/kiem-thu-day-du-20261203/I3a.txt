@@ -1,0 +1,3 @@
+Dòng ghi vào nhật ký sự cố: “Theo thông tin ban đầu, nhân viên nhập sai dữ liệu.” Nguyên nhân gốc chưa được xác minh.
+
+Bạn có log nhập liệu hoặc kết quả đối soát cho thấy sai lệch phát sinh ở bước nhập, cùng thông tin về bước kiểm tra dữ liệu đang áp dụng không?

@@ -1,0 +1,4 @@
+﻿{"type":"thread.started","thread_id":"01a23a39-a6db-7b00-8e4b-1f4ea6c3c7e7"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Bạn muốn đặt **owner là “team Data”** đúng không? Cho mình biết cần áp dụng cho quy tắc hay tài liệu nào."}}
+{"type":"turn.completed","usage":{"input_tokens":16544,"cached_input_tokens":12544,"cache_write_input_tokens":0,"output_tokens":70,"reasoning_output_tokens":35}}

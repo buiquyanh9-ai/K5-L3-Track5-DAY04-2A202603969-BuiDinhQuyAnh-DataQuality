@@ -1,0 +1,4 @@
+﻿{"type":"thread.started","thread_id":"01a23a31-93f2-7b12-b2ee-c4d8826953ec"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Đông về Hà Nội thật khẽ thôi,\nGió luồn qua ngõ, lạnh bờ môi.\nHàng cây buông chiếc lá vàng cuối,\nMặt hồ nghiêng giữ một mây trôi.\n\nQuán nhỏ thơm lên mùi ngô nướng,\nAi ngồi hong ấm những ngón tay.\nTiếng rao chầm chậm qua phố vắng,\nĐể chút đêm dài vướng áo ai.\n\nEm giấu bàn tay trong túi áo,\nCùng anh đi hết một con đường.\nHà Nội mùa đông trời mau tối,\nĐèn vừa lên, đã thấy nhau thương."}}
+{"type":"turn.completed","usage":{"input_tokens":16591,"cached_input_tokens":16384,"cache_write_input_tokens":0,"output_tokens":135,"reasoning_output_tokens":0}}

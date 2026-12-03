@@ -1,0 +1,4 @@
+﻿{"type":"thread.started","thread_id":"01a23a39-c4b6-7430-a498-ae9575d2231f"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Owner: **Data Engineering**."}}
+{"type":"turn.completed","usage":{"input_tokens":16542,"cached_input_tokens":12544,"cache_write_input_tokens":0,"output_tokens":42,"reasoning_output_tokens":29}}

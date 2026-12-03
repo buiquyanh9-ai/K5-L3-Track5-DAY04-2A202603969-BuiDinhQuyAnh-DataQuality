@@ -1,0 +1,10 @@
+Để bắt lỗi giá **47 VND**, quy tắc cần kiểm tra miền giá hợp lệ, vì điều kiện `gia_cuoc_vnd > 0` vẫn cho 47 đi qua.
+
+**Quy tắc dự kiến:** Với mỗi chuyến hoàn thành, `chuyen_di.gia_cuoc_vnd` phải nằm trong khoảng giá VND được nghiệp vụ xác nhận. Gắn cờ giá ngoài khoảng để rà soát trước khi tổng hợp doanh thu. Không dùng điều kiện riêng `gia_cuoc_vnd = 47`, vì sẽ bỏ sót các lỗi tương tự.
+
+- **Chiều chất lượng:** Tính hợp lệ.
+- **Owner:** Trưởng khối Tài chính, theo danh mục Owner.
+- **Ngưỡng:** Chưa xác nhận khoảng giá hợp lệ và số lượng/tỷ lệ vi phạm cho phép theo kỳ.
+- **Xử lý:** Cần xác nhận bên nhận cảnh báo, hành động và SLA; chưa tự sửa 47 thành 47.000.
+
+Bạn xác nhận giúp khoảng giá hợp lệ theo biểu giá, kỳ kiểm tra và mức vi phạm cho phép để tôi hoàn thiện quy tắc cùng SQL.

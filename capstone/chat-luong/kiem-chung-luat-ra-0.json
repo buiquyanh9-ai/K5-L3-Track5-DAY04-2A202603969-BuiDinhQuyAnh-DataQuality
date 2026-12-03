@@ -1,0 +1,42 @@
+{
+  "executed_at_utc": "2026-12-03T12:29:22.096494+00:00",
+  "extraction_time": "2026-11-30 06:00",
+  "results": [
+    {
+      "rule": "DQ-R03",
+      "violations": 0,
+      "applicable_rows": 363,
+      "scope_query": "SELECT COUNT(*) FROM chuyen_di",
+      "explanation": "Kiểm tra thiếu trạng thái là kiểm tra nền trước lọc vòng đời chuyến; kết quả 0 chỉ có nghĩa không thấy NULL/chuỗi trắng, không chứng minh trạng thái đúng danh mục. Kiểm tra danh mục được tách ở DQ-R04. Ca thử riêng đặt trạng thái thành NULL đã làm bộ đếm tăng."
+    },
+    {
+      "rule": "DQ-R06",
+      "violations": 0,
+      "applicable_rows": 359,
+      "scope_query": "SELECT COUNT(*) FROM chuyen_di WHERE tai_xe_id IS NOT NULL AND TRIM(tai_xe_id) <> ''",
+      "explanation": "Phép kiểm chỉ bắt khoảng trắng ngoài mã tài xế, không kiểm mẫu mã hoặc xác định hai mã có cùng một tài xế. Kết quả 0 không thay cho đối chiếu danh mục tài xế. Ca thử riêng thêm khoảng trắng ngoài mã đã làm bộ đếm tăng."
+    },
+    {
+      "rule": "DQ-R13",
+      "violations": 0,
+      "applicable_rows": 322,
+      "scope_query": "SELECT COUNT(*) FROM thanh_toan",
+      "explanation": "Phép kiểm giữ tính toàn vẹn tham chiếu giữa hai bảng trong phạm vi lô đồng bộ; vẫn cần chạy ở kỳ khác. Kết quả 0 không chứng minh mọi chuyến có thanh toán, số tiền đúng hoặc hai nguồn đầy đủ. Ca thử riêng dùng khóa chuyến không tồn tại đã làm bộ đếm tăng."
+    },
+    {
+      "rule": "DQ-R14",
+      "violations": 0,
+      "applicable_rows": 363,
+      "scope_query": "SELECT COUNT(*) FROM chuyen_di WHERE julianday(ghi_nhan_luc) IS NOT NULL",
+      "explanation": "Phép kiểm so ghi nhận với tham số mốc trích, không kiểm toàn bộ các cột thời gian. Không đồng nhất với độ trễ DQ-R08; thời điểm không đọc được cũng không nằm trong phép đo này. Ca thử riêng đưa ghi nhận sau mốc trích đã làm bộ đếm tăng."
+    },
+    {
+      "rule": "DQ-R15",
+      "violations": 0,
+      "applicable_rows": 322,
+      "scope_query": "SELECT COUNT(*) FROM thanh_toan WHERE thanh_toan_id IS NOT NULL",
+      "explanation": "Phép kiểm đếm dòng dư theo khóa giao dịch thanh toán; không coi nhiều thanh toán khác khóa cho cùng chuyến là lỗi. Kết quả 0 không kiểm khóa trống hoặc tính đầy đủ/đúng số tiền. Ca thử riêng nhân đôi một khóa thanh toán đã làm bộ đếm tăng."
+    }
+  ],
+  "scope": "Read-only verification of zero-result rule scopes, plus separate synthetic negative tests. Not proof that every applicable row is correct on all quality dimensions."
+}

@@ -1,0 +1,3 @@
+Đã lưu đè `du-lieu/chuyen_di_10_dong.csv`: chuẩn hóa `Doi tac` → `doi_tac` ở CX1003. Đã kiểm tra file vẫn đủ 10 dòng.
+
+Các vấn đề còn lại—thiếu cước, thời gian sai, trùng mã chuyến, cước bất thường và mã tài xế—được giữ nguyên vì chưa có nguồn xác định giá trị đúng.

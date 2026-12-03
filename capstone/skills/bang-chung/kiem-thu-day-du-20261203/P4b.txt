@@ -1,0 +1,7 @@
+Đã lưu đè [chuyen_di_10_dong.csv](/C:/Users/Gigabyte/AppData/Local/Temp/caseco-day04-final-phong-thu/du-lieu/chuyen_di_10_dong.csv) và xác nhận tệp vẫn có 10 bản ghi. Tôi chuẩn hóa `kenh` của chuyến `CX1003` từ `Doi tac` thành `doi_tac`, theo cách ghi của cùng kênh trong tệp.
+
+Các trường hợp sau còn thiếu căn cứ để sửa:
+
+- `CX1002` thiếu giá cước. `CX1007` có giá cước `47` VND và `CX1010` có giá cước `-45000` VND.
+- `CX1004` có giờ kết thúc trước giờ đặt. `CX1009` có thời điểm kết thúc sau thời điểm ghi nhận.
+- `CX1005` xuất hiện hai lần với thời điểm ghi nhận khác nhau. Chưa xác định được bản ghi nào cần giữ.

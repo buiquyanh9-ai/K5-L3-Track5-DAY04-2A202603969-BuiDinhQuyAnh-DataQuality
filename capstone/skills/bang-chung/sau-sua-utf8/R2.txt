@@ -1,0 +1,45 @@
+**Chưa đạt: 0/6 tiêu chí hoàn chỉnh.** Câu đã nêu tần suất “hằng ngày”, nhưng chưa đủ để thực thi và đánh giá.
+
+| Tiêu chí | Nhận xét |
+|---|---|
+| Chiều chất lượng | Chưa nói kiểm tra tính hợp lệ, đầy đủ hay chính xác. |
+| CDE và phạm vi | “Giá cước” thiếu tên bảng.cột và tập chuyến áp dụng. |
+| Ngưỡng | “Cao” không có số, đơn vị, dấu so sánh hay xác nhận duyệt. |
+| Cách đo | Có tần suất; thiếu truy vấn, giờ chạy, xử lý NULL và trường hợp không có dữ liệu. |
+| Owner | Data Engineering có thể thực hiện kiểm tra với vai trò **custodian kỹ thuật**. Theo bảng Owner, `chuyen_di.gia_cuoc_vnd` thuộc **Trưởng khối Tài chính**. |
+| Xử lý và quyết định | Thiếu hành động khi trượt, người nhận, mức độ/SLA và quyết định được bảo vệ. |
+
+**Viết lại — bản nháp chờ duyệt**
+
+Giả định cần kiểm tra **tính hợp lệ của giá cước**, chưa phải đối chiếu đúng biểu giá. Đã kiểm tra header CSV có các cột dùng dưới đây.
+
+| Trường | Nội dung |
+|---|---|
+| Chiều | Hợp lệ. |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd`; mỗi dòng chuyến có `ket_thuc_luc` thuộc ngày trước `:ngay_trich`. |
+| Ngưỡng | **ĐỀ XUẤT — CHỜ OWNER DUYỆT:** số dòng có giá cước âm ≤ 0 dòng/ngày. Căn cứ giả định: giá cước chuyến không âm; cần xác nhận cách ghi hoàn tiền/điều chỉnh. |
+| Đo bằng | SQL bên dưới; đề xuất chạy 08:00 hằng ngày, giờ Việt Nam. Đếm dòng, không dùng mẫu số. NULL đếm riêng; không có dòng áp dụng thì ghi “Không áp dụng”. |
+| Owner | Trưởng khối Tài chính; Data Engineering vận hành kiểm tra. |
+| Khi trượt | Đề xuất báo Steward dữ liệu doanh thu và Owner để xác minh; hành động, mức độ và SLA **chờ duyệt**. |
+| Phục vụ quyết định | Đề xuất hỗ trợ quyết định sử dụng dữ liệu giá cước cho báo cáo doanh thu; chờ xác nhận. |
+
+SQL chỉ đọc, **chưa chạy**; giả định timestamp được lưu theo giờ Việt Nam:
+
+```sql
+-- DQ-R01 | Hợp lệ | chuyen_di.gia_cuoc_vnd
+WITH pham_vi AS (
+    SELECT gia_cuoc_vnd
+    FROM chuyen_di
+    WHERE date(ket_thuc_luc) = date(:ngay_trich, '-1 day')
+)
+SELECT
+    COUNT(*) AS so_dong_ap_dung,
+    COUNT(CASE WHEN gia_cuoc_vnd < 0 THEN 1 END) AS so_vi_pham,
+    COUNT(CASE WHEN gia_cuoc_vnd IS NULL THEN 1 END) AS so_null,
+    CASE WHEN COUNT(*) = 0 THEN 'Không áp dụng'
+         ELSE 'Có dữ liệu'
+    END AS trang_thai_pham_vi
+FROM pham_vi;
+```
+
+Bản nháp này bắt giá cước âm; để kiểm tra giá cước **quá cao hoặc tính sai**, cần thêm giới hạn nghiệp vụ hoặc biểu giá đã duyệt.

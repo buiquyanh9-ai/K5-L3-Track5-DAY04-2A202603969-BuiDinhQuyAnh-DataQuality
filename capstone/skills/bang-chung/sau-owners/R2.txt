@@ -1,0 +1,12 @@
+**Chưa đạt.** Tôi hiểu câu bạn muốn chấm là: “Data Engineering kiểm tra giá cước hằng ngày, ngưỡng cao.”
+
+| Tiêu chí | Nhận xét |
+|---|---|
+| Chiều chất lượng | Chưa nêu rõ cần kiểm tra tính chính xác, hợp lệ hay đầy đủ. |
+| CDE và phạm vi | “Giá cước” chưa có tên `bảng.cột`, phạm vi dòng và mức chi tiết dữ liệu. |
+| Ngưỡng | “Cao” không đo được; thiếu số, đơn vị, dấu so sánh và xác nhận của nhóm. |
+| Cách đo | Có tần suất hằng ngày; thiếu giờ chạy, phép đo thực thi được, xử lý NULL và mẫu số bằng 0. |
+| Owner | Data Engineering là bên phụ trách kỹ thuật (custodian). **Owner nghiệp vụ chưa xác nhận** theo danh mục CDE. |
+| Xử lý khi trượt | Thiếu hành động, bên nhận thông báo, mức độ/SLA và quyết định nghiệp vụ cần bảo vệ. |
+
+Cần bổ sung các thông tin trên trước khi có thể kết luận quy tắc đạt; chưa đủ căn cứ để tự điền ngưỡng hay Owner.

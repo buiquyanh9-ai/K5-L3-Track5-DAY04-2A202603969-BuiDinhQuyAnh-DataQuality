@@ -1,0 +1,35 @@
+Dưới đây là **quy tắc dự thảo** cho `chuyen_di.ma_khuyen_mai`, giả định phục vụ đối soát chi phí khuyến mãi.
+
+| Trường | Nội dung |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.ma_khuyen_mai`; các chuyến hoàn thành có mã khuyến mãi |
+| Ngưỡng | Đề xuất ≥99,5% mã hợp lệ mỗi ngày; cần nghiệp vụ xác nhận |
+| Đo bằng | Đối chiếu mã với danh mục khuyến mãi, kiểm tra thời điểm đặt chuyến nằm trong thời gian hiệu lực; chạy 06:00 hôm sau |
+| Owner | Chưa xác định: cột này chưa có trong bảng owner. Đề xuất chức danh phụ trách khuyến mãi thuộc Marketing, cần xác nhận |
+| Khi trượt | Đề xuất mở sự cố mức 2, báo owner nghiệp vụ và bộ phận đối soát |
+| Phục vụ quyết định | Xác nhận chi phí khuyến mãi đủ điều kiện đối soát |
+
+**Không coi mã trống là lỗi** khi chuyến không áp dụng khuyến mãi.
+
+Truy vấn SQLite dưới đây là mẫu, cần có bảng danh mục `khuyen_mai(ma, tu_luc, den_luc)`, với `den_luc` là mốc hết hiệu lực:
+
+```sql
+SELECT
+  COUNT(*) AS so_chuyen_co_ma,
+  AVG(CASE WHEN EXISTS (
+    SELECT 1
+    FROM khuyen_mai k
+    WHERE k.ma = c.ma_khuyen_mai
+      AND datetime(c.dat_luc) >= datetime(k.tu_luc)
+      AND datetime(c.dat_luc) < datetime(k.den_luc)
+  ) THEN 1.0 ELSE 0.0 END) AS ty_le_dat
+FROM chuyen_di c
+WHERE c.trang_thai = 'hoan_thanh'
+  AND date(c.ket_thuc_luc) = :ngay
+  AND NULLIF(TRIM(c.ma_khuyen_mai), '') IS NOT NULL;
+```
+
+Nếu không có chuyến thuộc phạm vi, tỷ lệ là `NULL`, ghi nhận “không áp dụng”.
+
+Bạn muốn quy tắc này phục vụ **đối soát chi phí** hay **kiểm tra điều kiện áp dụng khuyến mãi**?

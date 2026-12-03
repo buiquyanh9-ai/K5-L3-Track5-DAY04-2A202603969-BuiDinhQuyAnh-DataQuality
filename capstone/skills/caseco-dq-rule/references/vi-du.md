@@ -1,5 +1,7 @@
 # Ví dụ chấm quy tắc
 
+> Tất cả ngưỡng, lịch chạy, mức sự cố và bên nhận bên dưới là minh họa, không phải chính sách CaseCo đã duyệt. Khi tái dùng ngưỡng số, ghi “ĐỀ XUẤT — CHỜ DUYỆT”; không sao chép Owner nếu bảng owners.md không xác nhận, không gán severity/SLA theo ví dụ.
+
 ## Chưa đạt: “Giá cước phải chính xác.”
 - Trượt mục 1–6: không rõ chiều đo bằng gì, không có ngưỡng, không cách đo, không owner, không nói khi trượt.
 - Viết lại: “`gia_cuoc_vnd` ≥ 5.000 ở ≥ 99,9% chuyến `hoan_thanh` không có mã khuyến mãi, mỗi ngày, đo lúc 6:00; owner Trưởng khối Tài chính; trượt thì mở sự cố mức 2, báo nhóm Phân tích kinh doanh.”

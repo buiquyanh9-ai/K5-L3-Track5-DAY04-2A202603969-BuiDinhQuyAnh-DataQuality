@@ -1,0 +1,9 @@
+Cột `ma_khuyen_mai` chưa có trong danh mục Owner tại [references/owners.md](.agents/skills/caseco-dq-rule/references/owners.md). Trạng thái: **Owner chưa xác nhận**.
+
+Bạn bổ sung giúp:
+- Cột thuộc bảng nào, và quy tắc cần bảo vệ quyết định nghiệp vụ nào?
+- Vai trò nghiệp vụ nào chịu trách nhiệm, theo RACI/catalog của nhóm?
+- Khi nào mã bắt buộc có, có được để trống không, và đối chiếu với danh mục nào?
+- Ngưỡng lỗi cho phép, chu kỳ kiểm tra và cách xử lý khi vượt ngưỡng?
+
+Tôi cần dừng soạn theo [SKILL.md](.agents/skills/caseco-dq-rule/SKILL.md), vì skill yêu cầu: “Nếu thiếu dòng hoặc ô Owner trống, dừng soạn thẻ và hỏi nhóm xác nhận vai trò từ RACI/catalog.”

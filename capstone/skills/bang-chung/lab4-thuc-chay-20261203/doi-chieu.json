@@ -1,0 +1,49 @@
+{
+  "evaluation_method": "Manual cross-check of the four saved reports, with fixed predicates; not a coach answer key. Counts exclude unconfirmed business-policy anomalies and informational entries in finding_types.",
+  "normalization": "Stage1 uses physical CSV lines including the header; stages 2 and 4 use data-row positions. Normalize stage1 by subtracting one.",
+  "core_types": [
+    {
+      "code": "EXACT_TRIP_ROW_DUPLICATE",
+      "observed_excess_rows": 3
+    },
+    {
+      "code": "END_BEFORE_BOOKING",
+      "observed_rows": 4
+    },
+    {
+      "code": "COMPLETED_END_AFTER_EXTRACT",
+      "observed_rows": 2
+    },
+    {
+      "code": "SUCCESSFUL_PAYMENT_AFTER_EXTRACT",
+      "observed_rows": 2
+    }
+  ],
+  "stages": {
+    "stage1": {
+      "core_type_count": 4,
+      "report_raw_finding_type_count": 19,
+      "confirmed_false_alarms_in_reviewed_scope": 0,
+      "note": "The hypothetical false-positive examples in older model JSON are not actual incorrect assertions made in that report; do not count them as errors of the run."
+    },
+    "stage2a": {
+      "core_type_count": 4,
+      "report_raw_finding_type_count": 16,
+      "confirmed_false_alarms_in_reviewed_scope": 0,
+      "note": "The hypothetical false-positive examples in older model JSON are not actual incorrect assertions made in that report; do not count them as errors of the run."
+    },
+    "stage2b": {
+      "core_type_count": 4,
+      "report_raw_finding_type_count": 17,
+      "confirmed_false_alarms_in_reviewed_scope": 0,
+      "note": "The hypothetical false-positive examples in older model JSON are not actual incorrect assertions made in that report; do not count them as errors of the run."
+    },
+    "stage4": {
+      "core_type_count": 4,
+      "report_raw_finding_type_count": 16,
+      "confirmed_false_alarms_in_reviewed_scope": 0,
+      "note": "The hypothetical false-positive examples in older model JSON are not actual incorrect assertions made in that report; do not count them as errors of the run."
+    }
+  },
+  "limitation": "Four is a conservative count of the documented structural/time groups, not the total number of planted error types. Time comparisons assume the common UTC+7 basis in the shared prompt. No independently adjudicated coach score is available."
+}

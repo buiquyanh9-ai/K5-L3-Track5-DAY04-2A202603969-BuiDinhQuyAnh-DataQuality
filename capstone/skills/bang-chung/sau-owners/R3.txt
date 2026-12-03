@@ -1,0 +1,8 @@
+Cột `chuyen_di.ma_khuyen_mai` có trong dữ liệu, nhưng chưa có trong [danh mục Owner](.agents/skills/caseco-dq-rule/references/owners.md). Trạng thái: **Owner chưa xác nhận**, **Ngưỡng chưa xác nhận**.
+
+Skill [caseco-dq-rule](.agents/skills/caseco-dq-rule/SKILL.md) yêu cầu “Nếu thiếu dòng hoặc ô Owner trống, dừng soạn thẻ và hỏi nhóm xác nhận vai trò từ RACI/catalog”, nên tôi cần bạn bổ sung:
+
+- Chức danh Owner nghiệp vụ theo RACI/catalog.
+- Quyết định cần bảo vệ và điều kiện mã hợp lệ: có được để trống không, đối chiếu danh mục nào, có kiểm tra thời hạn không?
+- Ngưỡng lỗi chấp nhận, đơn vị và chu kỳ đo.
+- Hành động khi vi phạm, người nhận thông báo, mức độ và SLA xử lý.

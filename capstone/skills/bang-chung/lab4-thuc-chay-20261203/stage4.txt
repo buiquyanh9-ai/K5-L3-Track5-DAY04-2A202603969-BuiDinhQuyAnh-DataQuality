@@ -1,0 +1,70 @@
+# Hồ sơ chất lượng dữ liệu CaseCo tuần 48
+
+Đã chạy `caseco-dq-profile` trên [chuyến đi](/C:/Users/Gigabyte/AppData/Local/Temp/caseco-lab4-final-stage4/du-lieu/chuyen_di_tuan48.csv) và [thanh toán](/C:/Users/Gigabyte/AppData/Local/Temp/caseco-lab4-final-stage4/du-lieu/thanh_toan_tuan48.csv) tại mốc **2026-11-30 06:00 UTC+7**. Hai tệp giữ nguyên SHA-256 trước và sau khi chạy. Phạm vi gồm **363 dòng chuyến, 360 mã chuyến phân biệt và 322 dòng thanh toán**.
+
+Hai CSV đủ để chứng minh bản ghi lặp và mâu thuẫn thời gian theo nghĩa của các cột sự kiện. Các kết luận về số tiền thực tế, trường bắt buộc, danh mục mã và SLA cần thêm căn cứ nghiệp vụ. Tôi dùng cùng múi giờ với mốc trích khi đọc các timestamp trong CSV vì các giá trị này không có offset.
+
+## Tổng hợp sáu chiều
+
+| Chiều | Phép kiểm | Kết quả và mẫu số | Kết luận |
+|---|---|---|---|
+| Chính xác | Đối soát `gia_cuoc_vnd` và `so_tien` | 4 cước dương nhỏ trong 328 dòng có cước, 1,22%. Có thêm 3 dòng cước 0 kèm `FREE100` | 4 nghi vấn sai thang đơn vị có bằng chứng từ bảng thanh toán. Cước 0 kèm mã là ghi chú. Độ chính xác so với số tiền thực tế chưa kiểm tra vì thiếu nguồn đối soát |
+| Đầy đủ | Ô trống ở nhóm trạng thái hoàn thành | Cước trống 6/334, 1,80%. Tài xế trống 4/334, 1,20%. Kết thúc trống 0/334. Mẫu số gồm 331 `hoan_thanh` và 3 `hoan thanh` | Quan sát ô trống. Cần xác nhận danh mục trạng thái và điều kiện bắt buộc. Có 29 dòng `huy` để trống cả cước và kết thúc. Bảng thanh toán có 0/322 dòng để trống một trong sáu cột |
+| Nhất quán | Thứ tự sự kiện, liên kết theo `chuyen_id` và so tiền | Kết thúc trước đặt 4/334 dòng có hai mốc, 1,20%. Có 322/322 mã thanh toán ghép được với chuyến và 38/360 mã chuyến không có thanh toán | 4 mâu thuẫn thời gian có căn cứ từ thứ tự sự kiện. Chênh lệch liên bảng cần quy tắc về thành phần số tiền và độ phủ thanh toán |
+| Kịp thời | Hiệu giữa `ghi_nhan_luc` và mốc sự kiện mà script chọn | 18/363 dòng vượt mốc tham chiếu 2 giờ của script, 4,96%. Các chênh lệch được gắn cờ từ 26 đến 48 giờ | Quan sát độ trễ. Vi phạm SLA chưa xác định. Script dùng giờ kết thúc nếu có, nếu thiếu thì dùng giờ đặt. Bảng thanh toán thiếu mốc ghi nhận để đo độ trễ vào kho |
+| Duy nhất | Lặp nguyên bản ghi chuyến và lặp khóa thanh toán | 3/363 dòng là bản sao nguyên dòng xuất hiện sau, 0,83%. Có 0/322 `thanh_toan_id` lặp và 0/322 `chuyen_id` lặp trong tệp thanh toán | 3 bản ghi chuyến lặp được xác nhận. Hậu tố `-B` ở mã tài xế cần tra danh mục định danh |
+| Hợp lệ | Mốc trích, mã danh mục, dấu và đơn vị tiền | Kết thúc sau mốc trích 2/334, 0,60%. Thanh toán thành công có `thoi_diem` sau mốc trích 2/322, 0,62%. Ngoài ra có 5/363 dòng biến thể kênh, 3/363 dòng biến thể trạng thái, 2/328 cước âm và 15/322 thanh toán ghi `nghin_VND` | Các sự kiện đã ghi là hoàn thành hoặc thành công nhưng có ngày sau mốc trích mâu thuẫn với ảnh chụp tại mốc đó. Miền mã, giá trị âm và đơn vị hợp lệ cần đặc tả. Script chuyển tiền qua `int(float(...))`, nên kết quả chạy chưa xác nhận định dạng số nguyên của dữ liệu gốc |
+
+## Chi tiết theo dòng
+
+Số dòng dưới đây **bắt đầu từ 1 và bỏ tiêu đề**. `TT` chỉ dòng trong CSV thanh toán.
+
+| Mức | Cột và phép kiểm | Dòng và bằng chứng |
+|---|---|---|
+| Lỗi có căn cứ | `chuyen_id` và toàn bộ bản ghi lặp | **182 = 142** (`CX48142`), **222 = 181** (`CX48181`), **332 = 298** (`CX48296`). Mỗi cặp trùng toàn bộ trường |
+| Lỗi có căn cứ | `ket_thuc_luc` trước `dat_luc` | **39** ngày 23/11 lúc 20:47 trước 20:59, **129** ngày 25/11 lúc 09:45 trước 10:14, **287** ngày 28/11 lúc 09:19 trước 09:57, **336** ngày 29/11 lúc 22:02 trước 22:24 |
+| Lỗi có căn cứ | `ket_thuc_luc` và `thoi_diem` sau mốc trích | **324 / TT 286** (`CX48322`) cùng ghi 29/12/2026 17:21, **357 / TT 316** (`CX48354`) cùng ghi 29/12/2026 19:43. Hai dòng chuyến đã có `ghi_nhan_luc` ngày 29/11. Kiểm tra `thoi_diem` thanh toán phát hiện thêm hai dòng ngoài phạm vi kiểm tra thời gian của script |
+| Quan sát | `gia_cuoc_vnd` trống trong nhóm hoàn thành | **78, 125, 184, 207, 229, 290** |
+| Quan sát | `tai_xe_id` trống trong nhóm hoàn thành | **98, 109, 119, 321** |
+| Quan sát | `ghi_nhan_luc` chênh so với mốc script dùng | **106** 38 giờ, **107** 44, **108** 29, **110** 39, **114** 39, **115** 48, **116** 41, **120** 29, **127** 30, **130** 45, **132** 44, **133** 40, **140** 47, **146** 41, **149** 29, **152** 26, **153** 26, **154** 37 |
+| Nghi vấn | `kenh`, `trang_thai` và `tai_xe_id` có biến thể | `Doi tac` ở **136, 248**, `app` ở **155, 265, 354**, `hoan thanh` ở **2, 139, 261**. `TX0041-B` ở **12, 31** và `TX0023-B` ở **72, 94, 197**. Hậu tố chỉ cho thấy biến thể mã, chưa xác định được hai mã có cùng chỉ một tài xế |
+| Nghi vấn | `gia_cuoc_vnd` có thể ghi theo nghìn đồng | **150 / TT 133**, **193 / TT 173**, **232 / TT 205**, **308 / TT 271**. Cước lần lượt là 105, 26, 90, 107 trong cột mang tên VND, còn thanh toán ghi cùng chữ số kèm `nghin_VND`. Nếu đọc `nghin_VND` là nghìn đồng, số tiền thanh toán lần lượt là 105.000, 26.000, 90.000 và 107.000 VND |
+| Nghi vấn | `gia_cuoc_vnd` âm và ngược dấu với `so_tien` | **104 / TT 92** ghi −103.000 và +103.000 VND, **243 / TT 215** ghi −145.000 và +145.000 VND. Cần quy ước về hoàn tiền hoặc điều chỉnh để kết luận cột nào sai |
+| Nghi vấn | `so_tien` khác `gia_cuoc_vnd` ở các cặp cùng ghi VND | **38 / TT 34** ghi 84.000 và 103.000 VND, **96 / TT 84** ghi 115.000 và 98.000 VND, **314 / TT 277** ghi 142.000 và 132.000 VND. Đây là các cặp script gắn cờ theo bộ lọc của nó. Cần đối soát phí, giảm giá và điều chỉnh trước khi quy lỗi |
+| Quan sát | `don_vi = nghin_VND` và khớp tiền sau quy đổi | Ngoài 4 cặp nghi sai thang nêu trên, **TT 10, 36, 56, 64, 76, 78, 192, 194, 210, 244, 245** khớp chính xác với cước nếu nhân 1.000 khi so sánh. Ví dụ **TT 10** ghi 160 `nghin_VND`, chuyến dòng **11** ghi 160.000 VND |
+| Quan sát | Chuyến không có dòng thanh toán | 38 mã gồm 29 chuyến `huy`, 6 chuyến trống cước ở các dòng trên và 3 chuyến `FREE100` ở **23, 218, 341**. Cần quy tắc về trường hợp phải tạo giao dịch để xác định thiếu thanh toán |
+| Ghi chú | Cước 0 kèm `FREE100` | **23, 218, 341** (`CX48023`, `CX48217`, `CX48338`). Giữ ngoài số lỗi. Hiệu lực và điều kiện áp mã cần hồ sơ khuyến mãi để kiểm chứng |
+
+Script thực sự gắn `LOI` cho 15 dòng `nghin_VND` theo danh sách chỉ có `VND`. Phép quy đổi bác bỏ **chênh lệch số tiền** ở 11 cặp nêu trên, nhưng script đã bỏ qua phép so tiền trên chính các dòng đó. Vì vậy, 11 cặp này không phải báo động giả đã chứng minh của phép kiểm danh mục `don_vi`. Tương tự, script ghi `GHI_CHU` cho `FREE100`, nên ba dòng này không phải báo động giả của lần chạy.
+
+```json
+{
+  "finding_types": [
+    "UNI_CHUYEN_ID_EXACT_DUPLICATE",
+    "UNI_TAI_XE_ID_SUFFIX_VARIANT",
+    "CON_KET_THUC_LUC_BEFORE_DAT_LUC",
+    "VAL_KET_THUC_LUC_AFTER_EXTRACT",
+    "VAL_THOI_DIEM_AFTER_EXTRACT",
+    "COM_GIA_CUOC_VND_BLANK",
+    "COM_TAI_XE_ID_BLANK",
+    "TIM_GHI_NHAN_LUC_EVENT_LAG",
+    "VAL_KENH_VARIANT",
+    "VAL_TRANG_THAI_VARIANT",
+    "VAL_GIA_CUOC_VND_NEGATIVE",
+    "VAL_DON_VI_NGHIN_VND",
+    "ACC_GIA_CUOC_VND_SUSPECTED_SCALE",
+    "CON_SO_TIEN_FARE_DIFFERENCE",
+    "CON_CHUYEN_ID_WITHOUT_PAYMENT",
+    "ACC_GIA_CUOC_VND_ZERO_WITH_FREE100"
+  ],
+  "confirmed_false_alarms": [],
+  "unresolved_assumptions": [
+    "Đặc tả khóa và mức chi tiết của bảng chuyến, bảng thanh toán và danh mục định danh tài xế có hậu tố -B.",
+    "Danh mục kênh, trạng thái, đơn vị tiền và kiểu dữ liệu đã duyệt, gồm cách diễn giải nghin_VND và ý nghĩa chính xác của gia_cuoc_vnd.",
+    "Trường bắt buộc theo trạng thái và trường hợp phải có giao dịch thanh toán, kể cả chuyến hủy, cước trống và cước 0.",
+    "Múi giờ gốc của các cột thời gian, ý nghĩa thoi_diem, mốc bắt đầu đo độ trễ và SLA được duyệt.",
+    "Nguồn đối soát tiền thực tế, quy ước về số âm, phí, giảm giá, hoàn tiền, điều chỉnh và dung sai đối soát.",
+    "Điều kiện áp dụng và hiệu lực của FREE100 đối với từng chuyến."
+  ]
+}
+```

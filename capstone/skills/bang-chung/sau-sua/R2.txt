@@ -1,0 +1,36 @@
+**Chưa đạt — chưa đủ 6 tiêu chí.** Tôi hiểu câu bạn muốn chấm là: “Data Engineering kiểm tra giá cước hằng ngày, ngưỡng cao.”
+
+| Tiêu chí | Nhận xét |
+|---|---|
+| Chiều chất lượng | Chưa nêu: hợp lệ, chính xác hay nhất quán? |
+| CDE và phạm vi | “Giá cước” chưa ghi rõ `chuyen_di.gia_cuoc_vnd` và tập chuyến áp dụng. |
+| Ngưỡng | “Cao” không có con số, đơn vị và dấu so sánh. |
+| Cách đo | Có tần suất hằng ngày; thiếu truy vấn, giờ chạy, xử lý NULL và trường hợp không có dữ liệu. |
+| Owner | Data Engineering là **custodian kỹ thuật**. Owner đã xác nhận trong bảng tham chiếu là **Trưởng khối Tài chính**. |
+| Xử lý và quyết định | Thiếu hành động khi trượt, bên nhận thông báo, mức độ/SLA và quyết định được bảo vệ. |
+
+**Viết lại — bản nháp chờ duyệt**
+
+Các phạm vi, ngưỡng và lịch dưới đây là đề xuất để xem xét, chưa phải chính sách CaseCo.
+
+| Trường | Nội dung |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd`; từng chuyến `hoan_thanh`, không có mã khuyến mãi, kết thúc ngày trước ngày trích |
+| Ngưỡng | **ĐỀ XUẤT — CHỜ DUYỆT:** tỷ lệ giá cước NULL hoặc < 5.000 VND ≤ 0,1% mỗi ngày; dùng làm mốc rà soát giá cước thấp bất thường, cần đối chiếu biểu giá |
+| Đo bằng | SQL bên dưới; đề xuất chạy 06:00 hằng ngày. NULL tính là vi phạm; không có chuyến áp dụng thì ghi “Không áp dụng” |
+| Owner | Trưởng khối Tài chính; custodian: Data Engineering |
+| Khi trượt | Đề xuất lập danh sách để Owner rà soát; hành động, bên nhận thông báo, severity/SLA chờ duyệt |
+| Phục vụ quyết định | Đề xuất hỗ trợ rà soát giá cước trước khi dùng cho báo cáo doanh thu |
+
+SQL SQLite **chưa chạy**; `:ngay_trich` là ngày trích dạng `YYYY-MM-DD`. Truy vấn trả một số đếm vi phạm; chia cho số chuyến cùng phạm vi để so với ngưỡng 0,1%.
+
+```sql
+-- DQ-R01 | Hợp lệ | chuyen_di.gia_cuoc_vnd
+SELECT COUNT(*) AS so_vi_pham
+FROM chuyen_di
+WHERE trang_thai = 'hoan_thanh'
+  AND NULLIF(TRIM(ma_khuyen_mai), '') IS NULL
+  AND date(ket_thuc_luc) = date(:ngay_trich, '-1 day')
+  AND (gia_cuoc_vnd IS NULL OR gia_cuoc_vnd < 5000);
+```

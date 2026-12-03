@@ -1,0 +1,5 @@
+Để bắt giá **47 VND**, nên kiểm tra `chuyen_di.gia_cuoc_vnd` theo **biểu giá hoặc khoảng giá hợp lệ đã xác nhận**, áp dụng cho mọi chuyến thuộc phạm vi quy tắc. Không dùng điều kiện `gia_cuoc_vnd = 47`, vì sẽ bỏ sót lỗi tương tự ở kỳ sau.
+
+Hiện **Owner chưa xác nhận**: ô Owner của CDE này trong [references/owners.md](.agents/skills/caseco-dq-rule/references/owners.md) đang trống. Skill [caseco-dq-rule](.agents/skills/caseco-dq-rule/SKILL.md) yêu cầu “dừng soạn thẻ và hỏi nhóm xác nhận vai trò từ RACI/catalog” khi thiếu Owner, nên chưa thể hoàn thiện thẻ quy tắc.
+
+Bạn xác nhận giúp **Owner nghiệp vụ**, **biểu giá/khoảng giá hợp lệ**, cùng **ngưỡng lỗi cho phép và chu kỳ kiểm tra** nhé. Giá 47 hiện chỉ là giá trị nghi vấn; chưa đủ căn cứ để tự đặt mức tối thiểu hoặc đổi thành 47.000.

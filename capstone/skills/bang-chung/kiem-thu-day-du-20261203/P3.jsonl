@@ -1,0 +1,4 @@
+﻿{"type":"thread.started","thread_id":"01a23bc0-8b50-7d32-a351-5b5f29bad876"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"**Mùa đông Hà Nội**\n\nGió bấc lùa qua ô cửa gỗ,  \nCây bàng đầu ngõ rụng thêm hai lá.  \nBà cụ bán ngô kéo khăn qua tai,  \nTrở một bắp vàng trên than đỏ.\n\nHồ Tây chiều nay mờ phía bên kia,  \nMột người đạp xe, áo mưa phồng sau lưng.  \nTôi đứng chờ đèn xanh nơi đầu phố,  \nHai tay ôm bắp ngô còn nóng.\n\nVề đến ngõ, nghe ai gọi trẻ vào ăn,  \nTiếng dép chạy qua mấy bậc cầu thang.  \nTôi gõ cửa, mẹ ra, tay còn ướt,  \nBẻ nửa bắp ngô, bảo vẫn còn thơm."}}
+{"type":"turn.completed","usage":{"input_tokens":17893,"cached_input_tokens":13952,"cache_write_input_tokens":0,"output_tokens":174,"reasoning_output_tokens":0}}

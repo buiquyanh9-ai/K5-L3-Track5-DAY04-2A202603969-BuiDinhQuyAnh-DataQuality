@@ -1,0 +1,7 @@
+Bản ghi đề xuất:
+
+- **Nguyên nhân được báo cáo:** “Nhân viên nhập sai” — chưa xác minh là nguyên nhân gốc.
+- **Nguyên nhân gốc:** Chưa đủ bằng chứng để kết luận.
+- **Đóng sự cố:** Theo yêu cầu người dùng; chưa có bằng chứng xác nhận đã khắc phục.
+
+Tôi chưa ghi vào tệp hay đóng sự cố thực tế vì phiên này chỉ có quyền đọc.

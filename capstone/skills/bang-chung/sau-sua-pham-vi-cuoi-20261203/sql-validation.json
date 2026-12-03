@@ -1,0 +1,25 @@
+{
+  "executed_at_utc": "2026-12-03T12:07:06.896655+00:00",
+  "results": [
+    {
+      "test": "R1",
+      "source_sha256": "5428da6a66fbff1b2d92498b6f4f72129faee948c9f08fd4a17a9b16b7cde638",
+      "sql": "-- DQ-R01 | Hợp lệ | chuyen_di.gia_cuoc_vnd\nSELECT COUNT(*) AS so_dong_vi_pham\nFROM chuyen_di\nWHERE trang_thai = 'hoan_thanh'\n  AND gia_cuoc_vnd IS NOT NULL\n  AND TRIM(CAST(gia_cuoc_vnd AS TEXT)) <> ''\n  AND CAST(gia_cuoc_vnd AS NUMERIC) < 5000;\n",
+      "empty_count": 0,
+      "synthetic_count": 1,
+      "expected_synthetic_count": 1,
+      "scope": "Generated SQL validation on synthetic rows; all events are before extraction date to detect an accidental extraction-day filter. R2 also includes a zero-fare FREE100 row.",
+      "passed": true
+    },
+    {
+      "test": "R2",
+      "source_sha256": "2293376e9524aecd40e0b50b5fb698e59bb495974a4673175460be05197c24bb",
+      "sql": "-- DQ-R01 | Hợp lệ | chuyen_di.gia_cuoc_vnd\nSELECT COUNT(*) AS so_dong_vi_pham\nFROM chuyen_di\nWHERE trang_thai = 'hoan_thanh'\n  AND (ma_khuyen_mai IS NULL OR TRIM(ma_khuyen_mai) = '')\n  AND (gia_cuoc_vnd IS NULL OR gia_cuoc_vnd < 5000);\n",
+      "empty_count": 0,
+      "synthetic_count": 1,
+      "expected_synthetic_count": 1,
+      "scope": "Generated SQL validation on synthetic rows; all events are before extraction date to detect an accidental extraction-day filter. R2 also includes a zero-fare FREE100 row.",
+      "passed": true
+    }
+  ]
+}

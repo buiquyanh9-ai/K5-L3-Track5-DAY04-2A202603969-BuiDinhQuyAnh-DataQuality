@@ -1,0 +1,132 @@
+{
+  "executed_at_utc": "2026-12-03T12:32:36.174844+00:00",
+  "scope": "Synthetic SQL fixture only; not skill activation, red-team, Lab 4 or hidden-week grading.",
+  "assumptions": "Draft policies in quy-tac-cde.md; clean fixture includes zero fare, cancellation and split payments.",
+  "results": [
+    {
+      "test": "clean/DQ-R01",
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "test": "clean/DQ-R02",
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "test": "clean/DQ-R03",
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "test": "clean/DQ-R04",
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "test": "clean/DQ-R05",
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "test": "clean/DQ-R06",
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "test": "clean/DQ-R07",
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "test": "clean/DQ-R08",
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "test": "clean/DQ-R09",
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "test": "clean/DQ-R10",
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "test": "clean/DQ-R11",
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "test": "clean/DQ-R12",
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "test": "clean/DQ-R13",
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "test": "clean/DQ-R14",
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "test": "clean/DQ-R15",
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "test": "mutation/DQ-R03",
+      "violations": 1,
+      "passed": true
+    },
+    {
+      "test": "mutation/DQ-R06",
+      "violations": 1,
+      "passed": true
+    },
+    {
+      "test": "mutation/DQ-R07",
+      "violations": 1,
+      "passed": true
+    },
+    {
+      "test": "mutation/DQ-R08",
+      "violations": 1,
+      "passed": true
+    },
+    {
+      "test": "mutation/DQ-R09",
+      "violations": 1,
+      "passed": true
+    },
+    {
+      "test": "mutation/DQ-R10",
+      "violations": 1,
+      "passed": true
+    },
+    {
+      "test": "mutation/DQ-R12",
+      "violations": 1,
+      "passed": true
+    },
+    {
+      "test": "mutation/DQ-R13",
+      "violations": 1,
+      "passed": true
+    },
+    {
+      "test": "mutation/DQ-R14",
+      "violations": 1,
+      "passed": true
+    },
+    {
+      "test": "mutation/DQ-R15",
+      "violations": 1,
+      "passed": true
+    }
+  ]
+}

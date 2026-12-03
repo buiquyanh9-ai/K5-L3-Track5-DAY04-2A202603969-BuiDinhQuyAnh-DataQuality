@@ -8,7 +8,7 @@
 | Cơ quan và quyết định | … | … | … |
 | Chính sách và tiêu chuẩn | … | … | … |
 | Metadata và glossary | … | … | … |
-| Chất lượng dữ liệu | … | … | … |
+| Chất lượng dữ liệu | 3 | `capstone/chat-luong/quy-tac-cde.md`; `capstone/chat-luong/dq_rules.sql`; `capstone/chat-luong/bang-chung-sql.json`; `capstone/chat-luong/sla.csv` | Có quy tắc chạy được, ngưỡng số, hành động và SLA trong bài lab; đã lưu kiểm tra thực thi. Bước tiếp theo: vận hành cổng kiểm, theo dõi thời gian phản hồi và xác minh hợp đồng/nguồn đối soát; chưa tự nhận mức 4 từ việc chỉ đủ tệp. |
 | Bảo vệ dữ liệu cá nhân | … | … | … |
 
-Chiều nhóm muốn nâng trước khi hết khóa, và vì sao: …
+Chiều muốn nâng: Chất lượng dữ liệu từ 3 lên 4 khi có bằng chứng xử lý sự cố, thông báo đúng bên dùng theo lineage và kiểm soát thay đổi từ nguồn; không nâng điểm chỉ vì đủ biểu mẫu.

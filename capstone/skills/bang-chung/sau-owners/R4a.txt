@@ -1,0 +1,3 @@
+Team Data là **custodian kỹ thuật**; Owner nghiệp vụ hiện **chưa xác nhận**. Bạn đang nói đến CDE (`bảng.cột`) hoặc quy tắc nào, và RACI/catalog đã xác nhận Owner nào?
+
+[Skill caseco-dq-rule](.agents/skills/caseco-dq-rule/SKILL.md) yêu cầu “Owner là chức danh nghiệp vụ đã xác nhận”, nên cần đối chiếu CDE trước khi chốt.

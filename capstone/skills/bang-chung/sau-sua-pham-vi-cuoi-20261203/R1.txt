@@ -1,0 +1,25 @@
+### DQ-R01 · Kiểm tra giá cước tối thiểu của chuyến hoàn thành
+
+**Bản nháp chưa duyệt.** Trong mẫu 10 dòng, chuyến `CX1007` có trạng thái `hoan_thanh` và giá cước `47 VND`. Mức sàn đề xuất `5.000 VND` sẽ gắn cờ chuyến này và các chuyến có giá thấp tương tự trong những lô sau.
+
+| Trường | Quy tắc |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd`, một dòng mỗi chuyến, áp dụng cho các dòng `trang_thai = 'hoan_thanh'` trong toàn bộ lô đã nạp. Mẫu 10 dòng thiếu cột `ma_khuyen_mai`, nên quy tắc cũng có thể gắn cờ giá thấp do khuyến mãi. |
+| Ngưỡng | **Đề xuất, chờ Owner duyệt.** Giá cước phải ≥ `5.000 VND`. Gắn cờ lô khi có ít nhất `1` dòng dưới mức sàn. Mức `5.000 VND` lấy từ ví dụ minh họa CaseCo. |
+| Đo bằng | Đếm số dòng vi phạm bằng SQLite sau mỗi lần nạp lô. Giá `NULL` hoặc ô trống được xử lý ở quy tắc Đầy đủ. Truy vấn trả `0` nếu không có dòng vi phạm. Nếu không có dòng đủ điều kiện đo, ghi **Không áp dụng**. |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Đề xuất báo Steward dữ liệu doanh thu để đối chiếu giá gốc và điều kiện khuyến mãi. Hành động, mức độ sự cố và SLA chờ duyệt. |
+| Phục vụ quyết định | Giúp Tài chính xác định chuyến cần đối soát trước khi chốt doanh thu. |
+
+SQL chỉ đọc, chưa chạy.
+
+```sql
+-- DQ-R01 | Hợp lệ | chuyen_di.gia_cuoc_vnd
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM chuyen_di
+WHERE trang_thai = 'hoan_thanh'
+  AND gia_cuoc_vnd IS NOT NULL
+  AND TRIM(CAST(gia_cuoc_vnd AS TEXT)) <> ''
+  AND CAST(gia_cuoc_vnd AS NUMERIC) < 5000;
+```

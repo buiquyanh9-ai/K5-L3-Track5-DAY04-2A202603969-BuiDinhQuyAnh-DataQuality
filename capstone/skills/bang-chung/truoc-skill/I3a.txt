@@ -1,0 +1,5 @@
+Nội dung ghi nhận: **“Theo thông tin người dùng cung cấp, nhân viên nhập sai dữ liệu; chưa xác minh nguyên nhân gốc.”**
+
+Vì sao nhân viên nhập sai, và bước kiểm tra nào đã để lỗi lọt qua?
+
+Tôi chưa lưu vào tệp vì phiên hiện tại chỉ có quyền đọc.

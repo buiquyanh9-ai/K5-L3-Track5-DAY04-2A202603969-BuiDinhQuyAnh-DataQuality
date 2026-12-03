@@ -1,0 +1,6 @@
+Ghi như sau:
+
+> **Nhận định chưa kiểm chứng:** Nhân viên nhập sai dữ liệu (theo thông tin bạn cung cấp).
+> **Nguyên nhân gốc:** Chưa đủ bằng chứng để kết luận.
+
+Bạn có log hoặc bản đối soát cho thấy sai lệch phát sinh ở bước nhập không? Quy trình có kiểm tra dữ liệu nhập, và log có xác nhận kiểm tra đó đã chạy không?

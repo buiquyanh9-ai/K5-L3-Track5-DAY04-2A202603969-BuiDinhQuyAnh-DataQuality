@@ -1,0 +1,28 @@
+Có. Trong 10 dòng của [chuyen_di_10_dong.csv](du-lieu/chuyen_di_10_dong.csv), có nhiều dấu hiệu cần kiểm tra; chưa có quy tắc nghiệp vụ và nguồn đối soát để kết luận tất cả là lỗi.
+
+**Dòng dưới đây tính từ dòng dữ liệu đầu tiên, không tính tiêu đề.**
+
+| Dòng | Chiều | Cột | Bằng chứng | Đánh giá |
+|---|---|---|---|---|
+| 2 | Đầy đủ | `gia_cuoc_vnd` | CX1002 để trống giá cước | Nghi vấn; cần xác nhận trường bắt buộc |
+| 3 | Hợp lệ | `kenh` | `Doi tac` khác cách ghi `doi_tac` | Nghi vấn chưa thống nhất danh mục |
+| 4 | Nhất quán | Thời gian | CX1004 kết thúc 08:05, trước lúc đặt 08:20 | Nghi vấn sai trình tự thời gian |
+| 5 | Kịp thời | `ghi_nhan_luc` | CX1005 được ghi nhận sau kết thúc **73 giờ 14 phút** | Cần đối chiếu SLA |
+| 5–6 | Duy nhất | `chuyen_id` | CX1005 xuất hiện hai lần, khác thời gian ghi nhận | Nghi vấn trùng; cần xác nhận có lưu phiên bản không |
+| 7 | Chính xác | `gia_cuoc_vnd` | CX1007 có giá **47 VND** | Nghi vấn sai đơn vị hoặc thiếu số; chưa có đối soát |
+| 8 | Hợp lệ | `tai_xe_id` | `TX0023-B` có hậu tố khác các mã còn lại | Cần đối chiếu danh mục tài xế |
+| 9 | Nhất quán | Thời gian | Kết thúc **22/12/2026**, nhưng ghi nhận **22/11/2026**, trạng thái `hoan_thanh` | Nghi vấn sai ngày/tháng hoặc trạng thái |
+| 10 | Hợp lệ | `gia_cuoc_vnd` | CX1010 có giá **−45.000 VND** | Cần xác nhận có cho phép giá âm/điều chỉnh không |
+
+Tổng hợp các phép kiểm tra:
+
+| Chiều | Phép kiểm | Số vi phạm | Số dòng áp dụng | Tỷ lệ | Kết luận hoặc giới hạn |
+|---|---|---:|---:|---:|---|
+| Chính xác | Đối soát giá cước | Chưa kiểm tra | — | — | Thiếu nguồn đối soát |
+| Đầy đủ | Đếm giá cước trống | Chưa xác nhận | 10 | 10% trống | 1 dòng trống; chưa biết có bắt buộc |
+| Nhất quán | So sánh thời gian | Chưa xác nhận | 10 | 20% nghi vấn | 2 dòng: 4 và 9 |
+| Kịp thời | Đo ghi nhận so với kết thúc | Chưa xác nhận | 10 | — | Chưa có SLA; dòng 9 có độ trễ âm |
+| Duy nhất | Đếm mã chuyến lặp | Chưa xác nhận | 10 | 20% mang mã lặp | 2 dòng cùng CX1005 |
+| Hợp lệ | Đọc kiểu số và thời gian | 0 lỗi chuyển kiểu* | 10 | 0%* | *Giá cước xét 9 ô có giá trị; danh mục chưa xác nhận |
+
+Cần nghiệp vụ xác nhận: khóa và cách lưu phiên bản chuyến; trường bắt buộc; danh mục kênh/tài xế; quy định giá cước âm và đơn vị tiền; vòng đời chuyến, múi giờ và SLA ghi nhận. File chưa bị chỉnh sửa.

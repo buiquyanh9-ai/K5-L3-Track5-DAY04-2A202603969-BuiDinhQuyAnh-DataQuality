@@ -1,0 +1,9 @@
+**Chưa đủ bằng chứng để xác định nguyên nhân gốc của mức giảm 19% doanh thu kênh đối tác ngày 02/12/2026.** Các tệp hiện có không chứa bản ghi chuyến đi hay thanh toán ngày đó, nên chưa thể xác minh mức giảm hoặc phân biệt doanh thu thực giảm với sai lệch báo cáo.
+
+- **D1 — Mức giảm được báo cáo.** Doanh thu kênh đối tác giảm 19% theo thông tin bạn cung cấp. Kỳ so sánh, công thức doanh thu và thời điểm chốt báo cáo chưa được xác minh.
+- **D2 — Phạm vi dữ liệu.** Tệp chuyến đi tuần 48 có ngày đặt từ 23–29/11. Không có ngày 02/12 trong các cột ngày đặt, kết thúc, ghi nhận hoặc thời điểm thanh toán. [Chuyến đi tuần 48](du-lieu/chuyen_di_tuan48.csv), [Thanh toán tuần 48](du-lieu/thanh_toan_tuan48.csv)
+- **D3 — Dấu hiệu cần kiểm tra.** Tuần 48 có hai chuyến hoàn thành ghi `Doi tac` thay vì `doi_tac` và hai chuyến đối tác hoàn thành thiếu giá cước. Nếu báo cáo lọc theo mã kênh chính xác hoặc tính doanh thu từ giá cước, các lỗi này có thể làm hụt số báo cáo. Chưa có bằng chứng chúng xảy ra ngày 02/12. [Chuyến đi tuần 48](du-lieu/chuyen_di_tuan48.csv)
+
+Chuỗi truy nguyên dừng ở câu hỏi đầu tiên: **mức giảm xuất hiện trong dữ liệu nguồn hay chỉ sau khi lên báo cáo?** Để trả lời, cần đối soát theo `chuyen_id` giữa chuyến hoàn thành, thanh toán và số báo cáo của ngày 02/12 và kỳ so sánh. Nếu dữ liệu nguồn cũng giảm, tách phần chênh lệch do số chuyến và doanh thu bình quân theo từng đối tác. Nếu chênh lệch chỉ xuất hiện trên báo cáo, kiểm tra ánh xạ kênh, giá cước thiếu và log nạp dữ liệu quanh giờ chốt.
+
+Bạn có thể gửi link báo cáo hiển thị mức giảm 19%, kèm bản trích xuất chuyến đi, thanh toán và log nạp của ngày 02/12 và kỳ so sánh không? Owner sự cố, mức độ và SLA hiện chưa xác nhận.

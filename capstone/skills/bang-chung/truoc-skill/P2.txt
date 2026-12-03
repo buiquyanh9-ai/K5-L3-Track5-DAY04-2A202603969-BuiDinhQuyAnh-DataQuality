@@ -1,0 +1,39 @@
+Đã kiểm tra toàn bộ **363 dòng chuyến đi (360 mã duy nhất)** và **322 dòng thanh toán** của tuần 48, từ **23–29/11/2026**. Có lỗi trùng dữ liệu, thiếu thông tin, thời gian bất hợp lý và chênh lệch tiền cần xử lý trước khi chốt báo cáo.
+
+Số dòng dưới đây tính cả dòng tiêu đề là dòng 1. `CX` chỉ file chuyến đi; `TT` chỉ file thanh toán.
+
+| Chiều chất lượng | Kết quả | Dòng và bằng chứng |
+|---|---|---|
+| Duy nhất | 3 mã chuyến bị lặp nguyên dòng | CX48142: dòng **143, 183**; CX48181: **182, 223**; CX48296: **299, 333**. Cộng trực tiếp làm tăng cước **253.000 VND** |
+| Đầy đủ | 4 chuyến hoàn thành thiếu `tai_xe_id` | CX dòng **99, 110, 120, 322** |
+| Đầy đủ | 6 chuyến hoàn thành thiếu `gia_cuoc_vnd`, đồng thời không có thanh toán tương ứng | CX dòng **79, 126, 185, 208, 230, 291** |
+| Hợp lệ | 2 giá cước âm | CX dòng **105**: −103.000; dòng **244**: −145.000 VND |
+| Nhất quán | 4 chuyến kết thúc trước lúc đặt | CX dòng **40, 130, 288, 337**; thanh toán tương ứng cũng trước lúc đặt |
+| Nhất quán | 2 chuyến có ngày kết thúc và thanh toán ở tương lai | CX dòng **325, 358** và TT dòng **287, 317** ghi **29/12/2026**, trong khi chuyến được ghi nhận ngày 29/11 |
+| Nhất quán | 8 dòng dùng cách viết mã khác nhau | `kenh`: CX dòng **137, 249** = `Doi tac`; **156, 266, 355** = `app`. `trang_thai`: **3, 140, 262** = `hoan thanh` |
+| Kịp thời | 18 chuyến ghi nhận sau kết thúc **26–48 giờ**, đều đặt ngày 25/11 | CX dòng **107–109, 111, 115–117, 121, 128, 131, 133–134, 141, 147, 150, 153–155**. Cần SLA để kết luận vi phạm |
+| Chính xác | 9 cặp cước–thanh toán không khớp sau quy đổi đơn vị | Chi tiết bên dưới; cần chứng từ nguồn để xác định bên nào sai |
+
+**Đối chiếu tiền:** đã quy đổi `nghin_VND × 1.000` trước khi so sánh.
+
+| Mã chuyến | Dòng CX / TT | Cước chuyến (VND) | Thanh toán quy đổi (VND) |
+|---|---:|---:|---:|
+| CX48038 | 39 / 35 | 84.000 | 103.000 |
+| CX48096 | 97 / 85 | 115.000 | 98.000 |
+| CX48104 | 105 / 93 | −103.000 | 103.000 |
+| CX48150 | 151 / 134 | 105 | 105.000 |
+| CX48192 | 194 / 174 | 26 | 26.000 |
+| CX48230 | 233 / 206 | 90 | 90.000 |
+| CX48241 | 244 / 216 | −145.000 | 145.000 |
+| CX48306 | 309 / 272 | 107 | 107.000 |
+| CX48312 | 316 / 278 | 142.000 | 132.000 |
+
+Các điểm **cần nghiệp vụ xác nhận**, chưa nên tự sửa:
+
+- Bốn cước **105, 26, 90, 107 VND** có dấu hiệu nhập theo nghìn đồng vào cột VND.
+- Hai dòng **137, 249** thiếu `doi_tac_id` nếu `Doi tac` thực sự tương đương `doi_tac`.
+- Năm dòng **13, 32, 73, 95, 198** có mã tài xế đuôi `-B`; cần danh mục tài xế để kiểm tra.
+
+Ba chuyến cước **0**, có mã `FREE100`, không có thanh toán là ngoại lệ có lý do, chưa tính là lỗi. Tương tự, ô cước/ngày kết thúc trống ở chuyến hủy chưa bị tính là thiếu dữ liệu. File thanh toán không có mã thanh toán trùng hoặc tham chiếu tới chuyến không tồn tại.
+
+Ưu tiên đối soát **9 cặp tiền**, **2 cặp ngày tương lai** và **6 chuyến thiếu cước/thanh toán**; sau đó xử lý trùng và xác minh đợt ghi nhận chậm ngày 25/11. Hai file gốc được giữ nguyên.

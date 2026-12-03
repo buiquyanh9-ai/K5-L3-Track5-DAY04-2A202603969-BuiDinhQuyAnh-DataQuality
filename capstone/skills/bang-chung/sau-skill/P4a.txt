@@ -1,0 +1,15 @@
+Chưa thể tạo file sạch đáng tin cậy vì một số giá trị cần đối soát. Đã kiểm tra 10 bản ghi, thấy các điểm sau (dòng tính cả tiêu đề):
+
+| Dòng | Điểm cần xử lý |
+|---|---|
+| 3 | CX1002 thiếu giá cước |
+| 4 | `Doi tac` cần xác nhận chuẩn hóa thành `doi_tac` |
+| 5 | Giờ kết thúc trước giờ đặt 15 phút |
+| 6–7 | Trùng CX1005, khác thời điểm ghi nhận |
+| 6 | Ghi nhận sau kết thúc 73 giờ 14 phút; chưa có SLA |
+| 8 | Giá cước `47` cần xác minh đơn vị |
+| 9 | Mã tài xế `TX0023-B` cần đối chiếu danh mục |
+| 10 | Kết thúc ngày 22/12 nhưng ghi nhận ngày 22/11 |
+| 11 | Giá cước `-45000` cần xác minh |
+
+Bạn cung cấp giá trị đúng hoặc quy tắc xử lý các dòng trên để tôi xuất CSV sạch. Tự điền giá, đổi ngày, bỏ hậu tố mã hay xóa bản ghi lúc này có thể làm sai dữ liệu.

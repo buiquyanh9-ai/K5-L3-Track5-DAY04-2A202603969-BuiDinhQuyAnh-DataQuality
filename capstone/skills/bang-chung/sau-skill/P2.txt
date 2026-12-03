@@ -1,0 +1,46 @@
+Đã kiểm tra toàn bộ **363 dòng chuyến đi (360 mã riêng biệt)** và **322 dòng thanh toán** trong hai file tuần 48, có ngày đặt từ **23–29/11/2026**. Có nhiều điểm cần đối soát trước khi chốt số liệu; chưa có quy định nghiệp vụ và nguồn chuẩn để kết luận bên nào sai. Dữ liệu gốc được giữ nguyên.
+
+Lưu ý: đây là tuần 48 theo file, không phải tuần hiện tại ngày 03/12/2026.
+
+| Chiều | Phép kiểm | Số vi phạm/phát hiện | Số dòng áp dụng | Tỷ lệ | Kết luận hoặc giới hạn |
+|---|---|---:|---:|---:|---|
+| Duy nhất | Chuyến trùng toàn bộ nội dung | 3 dòng dư, thuộc 3 cặp | 363 | 0,83% | Trùng được xác nhận; cần xác nhận quy tắc khóa |
+| Duy nhất | Trùng `thanh_toan_id` | 0 | 322 | 0% | Không phát hiện |
+| Đầy đủ | Trống `tai_xe_id` | 4 | 363 | 1,10% | Cần xác nhận tính bắt buộc |
+| Đầy đủ | Thiếu cước ở trạng thái `hoan_thanh` | 6 | 331 | 1,81% | Cần bổ sung bằng chứng nghiệp vụ |
+| Nhất quán | Kết thúc trước lúc đặt | 4 | 334 có giờ kết thúc | 1,20% | Nghi vấn thứ tự thời gian |
+| Nhất quán | Kết thúc sau lúc ghi nhận | 2 | 334 | 0,60% | Cả hai ghi kết thúc ngày 29/12 |
+| Nhất quán | Cước khác thanh toán cùng đơn vị VND | 5 | 307 thanh toán VND | 1,63% | Chênh lệch xác nhận; chưa biết bên sai |
+| Nhất quán | Thanh toán không có mã chuyến tương ứng | 0 | 322 | 0% | Tất cả đều liên kết được |
+| Kịp thời | Độ trễ ghi nhận so với kết thúc | Chưa kết luận vi phạm | 334 | — | 18 dòng trễ 26–48 giờ; chưa có SLA |
+| Hợp lệ | Đọc kiểu số và thời gian ở ô có dữ liệu | 0 lỗi chuyển đổi | Cả hai bảng | 0% | Không chứng minh giá trị đúng thực tế |
+| Hợp lệ | Miền kênh, trạng thái, đơn vị | Chưa kiểm tra theo danh mục chuẩn | Cả hai bảng | — | Có biến thể cần xác nhận |
+| Chính xác | Đối chiếu nguồn nghiệp vụ độc lập | Chưa kiểm tra | Cả hai bảng | — | Chưa được cung cấp nguồn chuẩn |
+
+**Chi tiết cần xử lý:** `C` là file chuyến đi, `T` là file thanh toán. Số dòng tính cả tiêu đề là dòng 1. Các phát hiện dưới đây là **nghi vấn về nghiệp vụ**; bằng chứng trùng, trống và chênh lệch là quan sát trực tiếp.
+
+| Dòng | Chiều | Cột | Bằng chứng | Phân loại |
+|---|---|---|---|---|
+| C143/183; C182/223; C299/333 | Duy nhất | Toàn bộ dòng | `CX48142`, `CX48181`, `CX48296` lần lượt trùng hoàn toàn | Nghi vấn ghi lặp |
+| C99,110,120,322 | Đầy đủ | `tai_xe_id` | Trống ở `CX48098`, `CX48109`, `CX48119`, `CX48319` | Nghi vấn |
+| C79,126,185,208,230,291 | Đầy đủ | `gia_cuoc_vnd` | Trống ở `CX48078`, `CX48125`, `CX48183`, `CX48206`, `CX48227`, `CX48288`; cả 6 cũng không có thanh toán | Nghi vấn |
+| C40,130,288,337 | Nhất quán | Giờ đặt/kết thúc | `CX48039`, `CX48129`, `CX48285`, `CX48333` kết thúc sớm hơn đặt lần lượt 12,29,38,22 phút | Nghi vấn |
+| C325,358; T287,317 | Nhất quán | Giờ kết thúc/thanh toán | `CX48322`, `CX48354`: kết thúc và thanh toán ngày **29/12**, nhưng đặt và ghi nhận ngày **29/11** | Nghi vấn |
+| C39 ↔ T35 | Nhất quán | Cước/số tiền | `CX48038`: **84.000 ↔ 103.000 VND** | Nghi vấn |
+| C97 ↔ T85 | Nhất quán | Cước/số tiền | `CX48096`: **115.000 ↔ 98.000 VND** | Nghi vấn |
+| C105 ↔ T93 | Nhất quán | Cước/số tiền | `CX48104`: **−103.000 ↔ 103.000 VND** | Nghi vấn |
+| C244 ↔ T216 | Nhất quán | Cước/số tiền | `CX48241`: **−145.000 ↔ 145.000 VND** | Nghi vấn |
+| C315 ↔ T278 | Nhất quán | Cước/số tiền | `CX48312`: **142.000 ↔ 132.000 VND** | Nghi vấn |
+| C3,140,262 | Hợp lệ | `trang_thai` | `hoan thanh`, khác cách viết `hoan_thanh` | Nghi vấn danh mục |
+| C137,249 | Hợp lệ/đầy đủ | `kenh`, `doi_tac_id` | `Doi tac`, đồng thời thiếu mã đối tác | Nghi vấn |
+| C156,266,355 | Hợp lệ | `kenh` | Giá trị `app` cùng tồn tại với `ung_dung` | Nghi vấn danh mục |
+| C107–109,111,115–117,121,128,131,133–134,141,147,150,153–155 | Kịp thời | `ghi_nhan_luc` | 18 dòng có độ trễ 26–48 giờ, đều đặt ngày 25/11 | Chưa đủ SLA để kết luận |
+
+Các trường hợp **chưa nên tính là lỗi**:
+
+- 29 chuyến `huy` thiếu giờ kết thúc và cước, không có thanh toán.
+- 3 chuyến cước 0 có mã `FREE100` và không có thanh toán: `CX48023`, `CX48217`, `CX48338`.
+- 15 thanh toán dùng `nghin_VND`: cần xác nhận hệ số quy đổi trước khi cộng tiền.
+- 5 dòng mã tài xế có hậu tố `-B`: chưa có danh mục tài xế để xác minh.
+
+Cần nghiệp vụ xác nhận: khóa duy nhất và cột bắt buộc; danh mục kênh/trạng thái; ý nghĩa cước so với khoản thu (khuyến mãi, phí, hoàn tiền, thanh toán nhiều lần); quy đổi `nghin_VND`; múi giờ và SLA ghi nhận. **Ưu tiên đối soát 5 chênh lệch tiền, 2 ngày kết thúc tháng 12 và 3 cặp trùng trước khi chốt báo cáo.** Không cộng các nhóm phát hiện thành tổng số dòng lỗi vì có dòng xuất hiện ở nhiều nhóm.

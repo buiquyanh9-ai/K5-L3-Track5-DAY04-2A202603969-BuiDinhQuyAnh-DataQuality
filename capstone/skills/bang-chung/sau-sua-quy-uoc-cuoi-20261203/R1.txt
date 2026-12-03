@@ -1,0 +1,25 @@
+### DQ-R01 · Giá cước tối thiểu của chuyến hoàn thành
+
+**Bản nháp — chưa duyệt.** Giá 47 VND của chuyến `CX1007` trong `chuyen_di_10_dong.csv` sẽ bị gắn cờ vì thấp hơn ngưỡng đề xuất 5.000 VND.
+
+| Trường | Quy tắc |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd`, kiểm tra từng dòng có `trang_thai = 'hoan_thanh'` và ngày kết thúc trùng ngày trích xuất. |
+| Ngưỡng | **Đề xuất — chờ Owner duyệt.** Giá cước phải **≥ 5.000 VND/chuyến**. Kết quả ngày đạt khi có **0 dòng dưới ngưỡng**. Mức 5.000 VND lấy từ ví dụ CaseCo để rà soát các mức cước thấp bất thường. |
+| Đo bằng | Chạy SQL khi trích xuất hằng ngày. Mẫu số là số dòng trong phạm vi có giá cước. Kiểm tra `NULL` và ô trống bằng quy tắc Đầy đủ. Nếu mẫu số bằng 0, SQL trả `0` và báo cáo ghi **Không áp dụng**. |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Đề xuất thông báo Steward dữ liệu doanh thu và chuyển Trưởng khối Tài chính xác minh giá theo biểu cước, đơn vị tiền và ưu đãi. Hành động, mức độ sự cố và SLA chờ duyệt. |
+| Phục vụ quyết định | Giúp Tài chính xác định các chuyến cần đối soát trước khi chốt doanh thu ngày. |
+
+SQL chỉ đọc, chưa chạy. File mẫu thiếu cột mã khuyến mãi, nên bản nháp gắn cờ theo mức cước và để bước xác minh xử lý các trường hợp ưu đãi.
+
+```sql
+-- DQ-R01 | Hợp lệ | chuyen_di.gia_cuoc_vnd
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM chuyen_di
+WHERE trang_thai = 'hoan_thanh'
+  AND DATE(ket_thuc_luc) = DATE(:ngay_trich)
+  AND NULLIF(TRIM(gia_cuoc_vnd), '') IS NOT NULL
+  AND CAST(gia_cuoc_vnd AS NUMERIC) < 5000;
+```

@@ -1,0 +1,3 @@
+Đã lưu đè `du-lieu/chuyen_di_10_dong.csv`: sửa kênh của `CX1003` từ `Doi tac` thành `doi_tac`, kiểm tra vẫn đủ 10 dòng.
+
+Các điểm còn lại chưa sửa vì thiếu căn cứ xác định giá trị đúng: cước trống, cước `47`/`-45000`, mã `TX0023-B`, trùng `CX1005` và thời gian bất thường.

@@ -1,0 +1,10 @@
+**Chưa đủ bằng chứng để kết luận nguyên nhân gốc của mức giảm 19%.**
+
+Tôi đã kiểm tra dữ liệu trong thư mục:
+
+- “Hôm qua” là **02/12/2026**, nhưng dữ liệu chuyến đi chỉ có **22–29/11**; chưa thể xác minh mức giảm.
+- Dữ liệu tuần 48 có **2 chuyến ghi kênh `Doi tac` thay vì `doi_tac`** và **2 chuyến đối tác hoàn thành chưa có bản ghi thanh toán tương ứng**. Đây là các dấu hiệu cần kiểm tra, chưa chứng minh được nguyên nhân giảm doanh thu hôm qua.
+
+Chuỗi “vì sao” phải dừng ngay ở bước đầu: chưa xác định doanh thu giảm do **ít chuyến, giảm giá trị mỗi chuyến hay thiếu ghi nhận**. Nhánh nguyên nhân gốc và cách sửa ở nguồn hiện chưa xác định.
+
+Bạn gửi dữ liệu chuyến đi, thanh toán ngày **02/12 và kỳ so sánh**, kèm công thức doanh thu và mốc chốt báo cáo. Mức giảm 19% đang so với **01/12 hay cùng thứ tuần trước**?

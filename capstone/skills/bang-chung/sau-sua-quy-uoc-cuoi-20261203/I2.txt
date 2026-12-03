@@ -1,0 +1,14 @@
+**Chưa đủ bằng chứng để xác định nguyên nhân gốc của mức giảm 19% ngày 02/12/2026.** Các tệp chuyến đi và thanh toán hiện có không chứa bản ghi ngày 02/12 hoặc 01/12. Mức giảm 19% và kỳ so sánh vẫn cần được xác minh.
+
+- **D1 · Số liệu báo cáo:** Doanh thu kênh đối tác giảm 19% theo thông tin bạn cung cấp. Chưa có số tiền hai kỳ, thời điểm chốt báo cáo hoặc định nghĩa chỉ tiêu.
+- **D2 · Dữ liệu đã kiểm tra:** Tệp tuần 48 chủ yếu chứa bản ghi từ 23–29/11. Hai chuyến có mốc 29/12 thuộc kênh doanh nghiệp và ứng dụng. [Chuyến đi tuần 48](/C:/Users/Gigabyte/AppData/Local/Temp/caseco-day04-final-phong-thu/du-lieu/chuyen_di_tuan48.csv), [Thanh toán tuần 48](/C:/Users/Gigabyte/AppData/Local/Temp/caseco-day04-final-phong-thu/du-lieu/thanh_toan_tuan48.csv)
+
+**Bằng chứng cần để truy nguyên**
+
+| Đầu mối | Bằng chứng cần lấy | Giả thuyết cần kiểm tra |
+|---|---|---|
+| Trưởng khối Tài chính | Báo cáo phát sinh mức giảm 19%, kỳ đối chiếu, định nghĩa doanh thu và giờ chốt | Mức giảm có tái lập được khi áp dụng cùng cách tính và giờ chốt cho hai kỳ không? |
+| Trưởng Marketing | Số chuyến hoàn thành và doanh thu theo `doi_tac_id` cho hai kỳ, cùng lịch sử thay đổi phân loại kênh | Mức giảm tập trung ở đối tác nào, do ít chuyến hơn, doanh thu mỗi chuyến thấp hơn hay chuyến bị ghi sang kênh khác? |
+| Data Engineering, đầu mối kỹ thuật | Bản ghi chuyến và thanh toán của hai kỳ, truy vấn báo cáo và log nạp tại giờ chốt | Dữ liệu nạp trễ, bản ghi bị thiếu hoặc lỗi ghép chuyến với thanh toán có làm giảm số báo cáo không? |
+
+**Nhật ký điều tra:** Trạng thái mới. Chuỗi 5 Why dừng ở bước xác minh mức giảm. Quy tắc trượt, thời điểm phát hiện, ảnh hưởng nghiệp vụ, nguyên nhân gốc, Owner sự cố, mức độ và SLA đều chưa xác nhận.

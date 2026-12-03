@@ -1,0 +1,3 @@
+**Owner nghiệp vụ của `chuyen_di.ma_khuyen_mai` chưa được xác nhận.** Tôi đã kiểm tra cột này có trong `chuyen_di_tuan48.csv`, nhưng bảng Owner hiện chưa có mục tương ứng, nên bản nháp quy tắc và SQL đang chờ xác nhận. [Bảng Owner theo CDE](C:/Users/Gigabyte/AppData/Local/Temp/caseco-day04-final-phong-thu/.agents/skills/caseco-dq-rule/references/owners.md)
+
+Bạn xác nhận giúp chức danh Owner nghiệp vụ theo RACI hoặc catalog của nhóm. Quy tắc cần kiểm tra mã **bắt buộc có trên chuyến áp dụng khuyến mãi**, hay kiểm tra **tính hợp lệ của mã đã nhập**?

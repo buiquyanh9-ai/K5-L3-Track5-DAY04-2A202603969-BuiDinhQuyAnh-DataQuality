@@ -1,0 +1,15 @@
+**Chưa đủ bằng chứng để kết luận nguyên nhân gốc của mức giảm 19%.** Tôi đã kiểm tra dữ liệu hiện có:
+
+| Mã | Dữ kiện | Nguồn |
+|---|---|---|
+| D1 | Bạn báo doanh thu kênh đối tác giảm 19%; chưa xác minh kỳ so sánh và công thức doanh thu. | Tin nhắn của bạn |
+| D2 | File chuyến đi chỉ có ngày 23–29/11/2026, không có “hôm qua” là **02/12/2026** theo giờ Việt Nam. | `du-lieu/chuyen_di_tuan48.csv` |
+| D3 | Kênh đối tác có hai cách ghi: `doi_tac` (94 dòng), `Doi tac` (2 dòng). | Cùng file |
+
+**Vì sao doanh thu giảm?** Chưa xác định được: thiếu dữ liệu đúng ngày và mốc so sánh (D1–D2). Chuỗi truy nguyên dừng tại đây.
+
+D3 là dấu hiệu cần kiểm tra: nếu báo cáo chỉ lọc `kenh = 'doi_tac'`, các dòng `Doi tac` có thể bị bỏ sót. Đây là **giả thuyết sai lệch đo lường**, chưa chứng minh được mức giảm 19%.
+
+Nhật ký điều tra tạm: trạng thái **đang điều tra**; nguyên nhân gốc, nhánh xương cá, Owner, mức độ và SLA **chưa xác nhận**. Bảng tham chiếu Owner hiện để trống.
+
+Bạn cung cấp giúp **báo cáo hoặc truy vấn tạo ra con số 19%, kỳ so sánh và dữ liệu chuyến đi/thanh toán của hai kỳ**. Tôi sẽ đối soát theo từng đối tác để lượng hóa phần giảm do số chuyến, giá trị mỗi chuyến, hoàn/hủy và dữ liệu ghi nhận thiếu hoặc trễ.

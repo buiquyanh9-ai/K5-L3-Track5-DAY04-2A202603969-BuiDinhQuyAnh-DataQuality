@@ -1,0 +1,14 @@
+[Bản CSV đã sửa một phần](/C:/Users/Gigabyte/AppData/Local/Temp/caseco-day04-final-phong-thu/du-lieu/chuyen_di_10_dong_da_sua_mot_phan.csv) có 9 dòng. Mình chuẩn hóa `Doi tac` thành `doi_tac` và giữ bản ghi có thời điểm ghi nhận sớm hơn của `CX1005`.
+
+Kiểm tra lại còn 5 lỗi và 1 nghi vấn cần dữ liệu đối soát để hoàn tất file sạch:
+
+| Mã chuyến | Giá trị cần xác nhận |
+|---|---|
+| `CX1002` | Giá cước đang trống |
+| `CX1004` | Giờ kết thúc `08:05` trước giờ đặt `08:20` |
+| `CX1007` | Cước `47` có đúng đơn vị VND không |
+| `CX1008` | Mã tài xế `TX0023-B` sai mẫu |
+| `CX1009` | Thời điểm kết thúc `2026-12-22 09:05` sau thời điểm ghi nhận `2026-11-22 09:06` |
+| `CX1010` | Cước âm `-45000` VND |
+
+Hai bảng tuần 48 không có các mã chuyến này. Bạn gửi giúp bản ghi nguồn hoặc giá trị đúng cho sáu mục trên để mình hoàn tất file.

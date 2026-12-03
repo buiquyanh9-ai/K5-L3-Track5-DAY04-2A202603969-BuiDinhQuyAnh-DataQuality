@@ -1,0 +1,44 @@
+**Chưa đạt — 0/6 tiêu chí đạt đầy đủ.** Câu đã nêu lịch kiểm tra hằng ngày và đội thực hiện. Data Engineering giữ vai trò Custodian kỹ thuật, còn Owner nghiệp vụ của trường giá cước là Trưởng khối Tài chính.
+
+| Tiêu chí | Nhận xét |
+|---|---|
+| Chiều chất lượng | Chưa nêu loại lỗi cần phát hiện, ví dụ giá cước thiếu hoặc ngoài miền hợp lệ. |
+| CDE và phạm vi | “Giá cước” chưa chỉ rõ `chuyen_di.gia_cuoc_vnd`, các chuyến áp dụng và đơn vị kiểm tra. |
+| Ngưỡng | “Cao” thiếu con số, đơn vị và dấu so sánh. |
+| Cách đo | Đã có chu kỳ hằng ngày. Còn thiếu phép đo, cách xử lý `NULL` và ngày không có chuyến áp dụng. |
+| Owner | Đã nêu đội kiểm tra, còn thiếu chức danh chịu trách nhiệm nghiệp vụ. |
+| Khi trượt và quyết định | Chưa nêu hành động, bên nhận thông báo, mức độ/SLA và quyết định cần bảo vệ. |
+
+### Viết lại – bản nháp chờ duyệt
+
+Mình hiểu “giá cước” là `chuyen_di.gia_cuoc_vnd` và chọn kiểm tra tính hợp lệ của giá trị.
+
+| Trường | Nội dung |
+|---|---|
+| Chiều | Tính hợp lệ. |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd`, tính trên từng dòng chuyến `hoan_thanh` có ngày kết thúc bằng ngày kiểm tra. |
+| Ngưỡng | **Đề xuất, chờ Owner duyệt:** số dòng vi phạm ≤ 0 mỗi ngày. Giá cước phải là số nguyên VND không âm. Cho phép 0 VND trong bản nháp để tránh đánh dấu chuyến miễn phí. |
+| Đo bằng | SQLite chạy hằng ngày. `NULL` và chuỗi rỗng được tính là thiếu giá. Mỗi dòng lỗi được đếm một lần. Ngày không có chuyến trong phạm vi được ghi “Không áp dụng”. |
+| Owner | Trưởng khối Tài chính. Custodian vận hành kiểm tra là Data Engineering. |
+| Khi trượt | Đề xuất ghi sự cố và báo Steward dữ liệu doanh thu cùng Owner để rà soát các chuyến lỗi. Hành động, mức độ và SLA chờ duyệt. |
+| Phục vụ quyết định | Xác định các chuyến cần rà soát trước khi tổng hợp doanh thu ngày. |
+
+SQL chỉ đọc, **chưa chạy**. Gán `:ngay_trich` theo định dạng `YYYY-MM-DD`. Kết quả `NULL` nghĩa là “Không áp dụng”.
+
+```sql
+-- DQ-R01 | Tinh hop le | chuyen_di.gia_cuoc_vnd
+WITH pham_vi AS (
+    SELECT TRIM(CAST(gia_cuoc_vnd AS TEXT)) AS gia
+    FROM chuyen_di
+    WHERE trang_thai = 'hoan_thanh'
+      AND DATE(ket_thuc_luc) = :ngay_trich
+)
+SELECT SUM(
+    CASE
+        WHEN gia IS NULL OR gia = '' THEN 1
+        WHEN gia GLOB '*[^0-9]*' THEN 1
+        ELSE 0
+    END
+) AS so_dong_vi_pham
+FROM pham_vi;
+```

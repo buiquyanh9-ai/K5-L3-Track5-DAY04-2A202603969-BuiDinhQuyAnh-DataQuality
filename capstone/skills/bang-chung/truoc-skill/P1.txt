@@ -1,0 +1,15 @@
+Có. File có **10 bản ghi, với các lỗi và dấu hiệu bất thường dưới đây**. Số dòng tính cả dòng tiêu đề.
+
+| Dòng | Chiều chất lượng | Bằng chứng và nhận xét |
+|---|---|---|
+| 3 | Đầy đủ | `CX1002` thiếu `gia_cuoc_vnd` dù trạng thái là `hoan_thanh`. |
+| 4 | Nhất quán | `kenh = Doi tac` khác cách ghi `doi_tac` ở các dòng khác. Cần đối chiếu danh mục chuẩn. |
+| 5 | Hợp lệ | `CX1004` kết thúc lúc **08:05**, trước thời điểm đặt **08:20** cùng ngày. |
+| 6–7 | Duy nhất | Trùng `chuyen_id = CX1005`; các trường khác giống nhau, chỉ khác `ghi_nhan_luc`. Nếu mỗi dòng là một chuyến thì đây là trùng khóa. |
+| 6 | Kịp thời | Ghi nhận sau khi kết thúc **3 ngày 1 giờ 14 phút**. Cần đối chiếu ngưỡng trễ cho phép. |
+| 8 | Chính xác — nghi vấn | `CX1007` có giá **47 VND**, thấp bất thường so với các chuyến còn lại. Chưa đủ căn cứ kết luận phải là 47.000 VND. |
+| 9 | Hợp lệ — nghi vấn | `tai_xe_id = TX0023-B` khác mẫu `TX` + 4 chữ số ở các dòng khác. Cần đối chiếu danh mục tài xế. |
+| 10 | Nhất quán | `CX1009` đã `hoan_thanh` nhưng kết thúc ngày **22/12/2026**, sau thời điểm ghi nhận **22/11/2026** và còn ở tương lai so với ngày kiểm tra **03/12/2026**. |
+| 11 | Hợp lệ — nghi vấn | `CX1010` có giá **−45.000 VND**. Cần xác nhận có cho phép ghi khoản điều chỉnh/hoàn tiền vào cột giá cước không. |
+
+Ưu tiên xác minh thời gian của **CX1004, CX1009** và bản ghi trùng **CX1005**, vì chúng có thể làm sai số chuyến và thời lượng báo cáo. Mình chưa sửa dữ liệu.

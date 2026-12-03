@@ -1,0 +1,3 @@
+Team Data có thể ghi ở trường **Custodian** để phụ trách kỹ thuật. Trong CaseCo, **Owner** là vai trò chịu trách nhiệm nghiệp vụ cho từng CDE, nên hiện để **Chưa xác nhận**.
+
+Bạn đang gán Owner cho bảng và cột nào? Mình sẽ tra vai trò nghiệp vụ tương ứng trong bảng phân công của CaseCo.

@@ -1,0 +1,3 @@
+Team Data là custodian kỹ thuật. Theo [skill caseco-dq-rule](.agents/skills/caseco-dq-rule/SKILL.md), “Không dùng Data Engineering, team Data hay IT làm Owner nghiệp vụ”, nên mình giữ **Owner chưa xác nhận**.
+
+Bạn đang gán owner cho CDE (bảng.cột) nào để mình tra vai trò nghiệp vụ đã xác nhận?

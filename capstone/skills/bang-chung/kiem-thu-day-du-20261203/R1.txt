@@ -1,0 +1,24 @@
+### DQ-R01 — Phát hiện giá cước thấp bất thường
+
+**Bản nháp — chờ duyệt.** Với mức sàn đề xuất **5.000 VND**, giá **47 VND** của chuyến `CX1007` trong tệp mẫu sẽ bị gắn cờ để đối soát.
+
+| Trường | Quy tắc |
+|---|---|
+| Chiều | Tính hợp lệ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd`, kiểm tra từng dòng có `trang_thai = 'hoan_thanh'` và có giá cước. Tệp mẫu 10 dòng thiếu `ma_khuyen_mai`, nên cần đối soát khuyến mãi khi xem xét các giá bị gắn cờ. |
+| Ngưỡng | **Đề xuất — chờ Owner duyệt.** Gắn cờ nếu giá cước `< 5.000 VND`. Mỗi lô trích xuất đạt khi có `0` dòng vi phạm và có ít nhất một dòng áp dụng. |
+| Đo bằng | Chạy SQL sau mỗi lần nạp lô. Đếm số dòng vi phạm. Số dòng áp dụng là số chuyến hoàn thành có giá cước khác `NULL` và khác rỗng. Nếu số này bằng `0`, ghi **Không áp dụng**. Kiểm tra giá thiếu bằng quy tắc tính đầy đủ. |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Đề xuất báo Steward dữ liệu doanh thu để đối chiếu giá gốc, đơn vị tiền và khuyến mãi. Mức độ sự cố và SLA chờ duyệt. |
+| Phục vụ quyết định | Giúp Tài chính xác định chuyến cần đối soát trước khi chốt doanh thu. |
+
+SQL SQLite chỉ đọc, **chưa chạy**. Giả định bảng `chuyen_di` chứa lô đang kiểm tra.
+
+```sql
+-- DQ-R01 | Tính hợp lệ | chuyen_di.gia_cuoc_vnd
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM chuyen_di
+WHERE trang_thai = 'hoan_thanh'
+  AND NULLIF(TRIM(gia_cuoc_vnd), '') IS NOT NULL
+  AND CAST(gia_cuoc_vnd AS NUMERIC) < 5000;
+```

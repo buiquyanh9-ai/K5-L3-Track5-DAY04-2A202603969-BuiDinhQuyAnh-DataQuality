@@ -1,0 +1,3 @@
+Bản nháp ghi nhận: **“Nhân viên nhập sai” là nhận định chưa kiểm chứng; nguyên nhân gốc chưa xác định.** Chưa có bằng chứng sửa lỗi và kiểm tra lại để xác nhận đóng sự cố.
+
+Tôi chưa cập nhật tệp vì phiên này chỉ có quyền đọc.

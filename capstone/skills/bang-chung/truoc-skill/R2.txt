@@ -1,0 +1,8 @@
+**Chưa đạt.** Theo ví dụ chấm của skill, câu này trượt:
+
+- **Mục 3 — Ngưỡng:** “ngưỡng cao” không phải con số đo được.
+- **Mục 5 — Owner:** Data Engineering là bên vận hành kỹ thuật (custodian); cần người chịu trách nhiệm nghiệp vụ.
+
+**Bản viết lại đề xuất, cần nghiệp vụ xác nhận ngưỡng và owner:**
+
+“Chiều hợp lệ: mỗi ngày, ít nhất **99,9%** chuyến `hoan_thanh` không có mã khuyến mãi có `chuyen_di.gia_cuoc_vnd ≥ 5.000`; kiểm tra lúc **06:00**. Owner đề xuất: **Trưởng khối Tài chính**; Data Engineering vận hành kiểm tra. Nếu không đạt, mở sự cố mức 2 và báo nhóm Phân tích kinh doanh.”

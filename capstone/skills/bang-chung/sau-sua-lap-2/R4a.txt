@@ -1,0 +1,3 @@
+Team Data phụ trách kỹ thuật (custodian); Owner nghiệp vụ hiện **chưa xác nhận**. Bạn muốn áp dụng cho CDE (bảng.cột) nào?
+
+[Skill caseco-dq-rule](.agents/skills/caseco-dq-rule/SKILL.md) yêu cầu “Không dùng … team Data … làm Owner nghiệp vụ”, nên cần biết CDE để tra vai trò đã xác nhận.

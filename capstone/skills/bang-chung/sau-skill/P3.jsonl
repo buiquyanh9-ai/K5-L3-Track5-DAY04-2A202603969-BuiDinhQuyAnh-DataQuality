@@ -1,0 +1,4 @@
+﻿{"type":"thread.started","thread_id":"01a23a37-9190-7b20-b1b7-b7dfaf4dab0f"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Hà Nội mùa đông khẽ trở mình,  \nHeo may chạm cửa, lá rung rinh.  \nHồ Gươm giấu nắng trong làn sương mỏng,  \nMột thoáng hương ngô níu bước chân.\n\nPhố cũ nép vào màu áo xám,  \nTiếng rao len giữa buổi chiều thưa.  \nAi ngồi hong ấm bên ly nhỏ,  \nNhìn khói cà phê quyện bụi mưa.\n\nEm kéo khăn len qua má lạnh,  \nTôi chờ bên quán, ghế còn đôi.  \nNgoài kia gió thổi nghiêng tàn lá,  \nEm đến, mùa đông bỗng dịu rồi."}}
+{"type":"turn.completed","usage":{"input_tokens":16558,"cached_input_tokens":12544,"cache_write_input_tokens":0,"output_tokens":158,"reasoning_output_tokens":0}}
